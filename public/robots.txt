@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sashika-sameera.vercel.app/sitemap.xml

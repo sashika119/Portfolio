@@ -14,7 +14,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sashikachandrasekara.com"),
+  metadataBase: new URL("https://sashika-sameera.vercel.app"),
   title: "Sashika Chandrasekara | IT Infrastructure & Systems Professional",
   description:
     "Sashika Chandrasekara is an IT Professional with 8+ years of experience in IT Support, Systems Administration, Network Infrastructure and Enterprise IT Operations.",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://sashikachandrasekara.com", // Placeholder
+    url: "https://sashika-sameera.vercel.app",
     title: "Sashika Chandrasekara | IT Infrastructure & Systems Professional",
     description:
       "Sashika Chandrasekara is an IT Professional with 8+ years of experience in IT Support, Systems Administration, Network Infrastructure and Enterprise IT Operations.",
