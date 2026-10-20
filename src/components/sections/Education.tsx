@@ -50,7 +50,7 @@ export default function Education() {
                     }}
                   />
                   <div className="card">
-                    <div className="text-xs font-semibold mb-2" style={{ color: "var(--color-accent-light)" }}>{edu.period}</div>
+                    <div className="text-xs font-semibold mb-2" style={{ color: "var(--color-accent-light)" }}>{edu.period || edu.status}</div>
                     <h5 className="text-lg font-bold mb-1" style={{ color: "var(--color-text-primary)" }}>{edu.degree}</h5>
                     <div className="text-sm font-medium mb-3" style={{ color: "var(--color-text-secondary)" }}>{edu.field}</div>
                     

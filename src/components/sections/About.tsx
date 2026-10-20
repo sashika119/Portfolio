@@ -50,10 +50,11 @@ export default function About() {
                 className="text-base lg:text-lg leading-relaxed"
                 style={{ color: "var(--color-text-secondary)" }}
               >
-                Beyond infrastructure, I hold a BSc (Hons) in Computer Science
-                with a focus on Software Engineering, and I apply development
-                skills to build automation tools, internal applications, and
-                technical solutions that support IT operations.
+                Beyond infrastructure, I hold a confirmed BSc (Hons) in Computer Science
+                (Software Engineering) from the University of Wolverhampton with Second
+                Class Upper Division (2:1), completed at CINEC Campus, Malabe. I apply software
+                engineering principles to automate operational workflows, build internal utilities,
+                and strengthen systems resilience.
               </p>
             </div>
 

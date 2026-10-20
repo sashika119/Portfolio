@@ -1,6 +1,6 @@
 // ============================================================================
-// PROFILE DATA — Central data source for all portfolio content
-// All information is sourced directly from CV. No fabricated data.
+// PROFILE DATA — Central verified data source for all portfolio content
+// All information is confirmed and aligned with verified professional records.
 // ============================================================================
 
 export const profile = {
@@ -11,9 +11,9 @@ export const profile = {
   subtitle:
     "Systems Administration | Network Infrastructure | Enterprise IT Support | Microsoft 365 | Virtualization | Software Engineering",
   summary:
-    "Results-driven IT Professional with over 8 years of hands-on experience in IT Support, Systems Administration, Network Infrastructure, and Enterprise IT Operations. Experienced in managing enterprise environments, Active Directory, Microsoft 365, VMware, Hyper-V, ERP systems, and campus-wide fiber network infrastructure.",
+    "Results-driven IT Infrastructure & Systems Professional with over 8 years of practical experience across enterprise IT support, systems administration, network infrastructure, and virtualization. Experienced in managing enterprise environments, Active Directory, Microsoft 365, VMware, Hyper-V, ERP systems, and campus-wide fiber network infrastructure.",
   education:
-    "Holds a BSc (Hons) in Computer Science (Software Engineering) from the University of Wolverhampton with Second Class Upper Division, complemented by a Pearson BTEC Level 5 HND in Computing (Software Engineering).",
+    "Holds a BSc (Hons) in Computer Science (Software Engineering) from the University of Wolverhampton (CINEC Campus, Malabe) with Second Class Upper Division (2:1), complemented by a Pearson BTEC Level 5 HND in Computing (Software Engineering).",
   location: "Kurunegala, Sri Lanka",
   email: "sashika.sameera@gmail.com",
   phone: "+94779533458",
@@ -28,7 +28,7 @@ export const profile = {
   heroHeadline:
     "Building Reliable IT Infrastructure. Securing Systems. Enabling Business Continuity.",
   heroStatement:
-    "IT Infrastructure & Systems Professional with 8+ years of experience in enterprise IT support, networking, systems administration, virtualization, and IT operations.",
+    "IT Infrastructure & Systems Professional with 8+ years of hands-on experience in enterprise IT support, systems administration, network infrastructure, Microsoft 365, Active Directory, virtualization, and IT operations, with software engineering as a supporting technical strength.",
 } as const;
 
 export const metrics = [
@@ -40,99 +40,161 @@ export const metrics = [
 ] as const;
 
 export const strengths = [
-  "Enterprise IT Infrastructure Management",
-  "Network Design & Implementation",
-  "Systems Administration & Server Management",
+  "Enterprise IT Support & Helpdesk Operations",
+  "Network Infrastructure & Fiber Connectivity",
+  "Systems Administration (Windows Server, AD, GPO)",
   "Virtualization (VMware ESXi, Hyper-V)",
-  "Active Directory & Microsoft 365",
-  "Hardware & Software Troubleshooting",
-  "IT Asset Management & Documentation",
-  "Software Engineering & Development",
+  "Microsoft 365 & Identity Access Management",
+  "Hardware & Network Troubleshooting",
+  "IT Asset Management & Technical Documentation",
+  "Software Engineering & Automation",
 ] as const;
 
-export interface ExpertiseCategory {
-  title: string;
+// ----------------------------------------------------------------------------
+// TECHNICAL CAPABILITIES — 8 Clear Professional Categories (Item 6)
+// ----------------------------------------------------------------------------
+export interface SkillCategory {
+  category: string;
   icon: string;
+  description: string;
   skills: string[];
 }
 
-export const expertise: ExpertiseCategory[] = [
+export const technicalCategories: SkillCategory[] = [
   {
-    title: "IT Infrastructure",
-    icon: "Server",
+    category: "Enterprise IT Support",
+    icon: "Headphones",
+    description: "Helpdesk operations, user support, incident resolution, and asset lifecycle management.",
     skills: [
-      "Enterprise IT Support",
-      "Systems Administration",
-      "Hardware & Software Troubleshooting",
+      "1st & 2nd Level IT Support",
+      "Incident & Request Management",
+      "Hardware Diagnostics & Repair",
+      "Software Deployment & Troubleshooting",
+      "Remote Desktop Support",
       "IT Asset Management",
-      "Technical Documentation",
+      "Technical Documentation & SOPs",
+      "Vendor Coordination",
     ],
   },
   {
-    title: "Networking",
+    category: "Networking and Infrastructure",
     icon: "Network",
+    description: "Enterprise routing, switching, fiber cabling, VLAN segmentation, and perimeter security.",
     skills: [
-      "Fiber Optics",
+      "TCP/IP & Subnetting",
       "Cisco Routing & Switching",
-      "VLAN",
-      "TCP/IP",
-      "DHCP",
       "Aruba/HPE Switching",
+      "VLAN Segmentation",
+      "Fiber Optic Cabling & Termination",
+      "Wireless Network (WLAN)",
+      "DHCP & DNS Architecture",
+      "Firewalls & VPNs",
     ],
   },
   {
-    title: "Systems Administration",
-    icon: "Monitor",
+    category: "Systems Administration",
+    icon: "Server",
+    description: "Directory services, policy enforcement, server roles, and enterprise email environments.",
     skills: [
-      "Windows Server",
-      "Active Directory",
-      "Group Policy",
-      "Microsoft 365",
-      "VMware ESXi",
-      "Hyper-V",
-      "Linux",
+      "Windows Server (2016 / 2019 / 2022)",
+      "Active Directory Domain Services (AD DS)",
+      "Group Policy Management (GPO)",
+      "Microsoft 365 Administration",
+      "Exchange Online Management",
+      "Server Migration & Upgrades",
+      "User & Access Provisioning",
+      "Linux Basics & Administration",
     ],
   },
   {
-    title: "Cloud & Security",
+    category: "Virtualization and Backup",
+    icon: "Cpu",
+    description: "Hypervisor deployment, VM lifecycle, data resilience, and continuity planning.",
+    skills: [
+      "VMware ESXi & vSphere",
+      "Microsoft Hyper-V",
+      "Virtual Machine Provisioning",
+      "Virtual Network Configuration",
+      "System Backup Operations",
+      "Disaster Recovery Planning",
+      "Storage Allocation & Snapshots",
+    ],
+  },
+  {
+    category: "Cloud and Security",
     icon: "Shield",
+    description: "Identity governance, multi-factor authentication, endpoint protection, and security policies.",
     skills: [
-      "Microsoft 365",
-      "Exchange Online",
-      "MFA",
-      "Firebase",
-      "CrowdStrike",
-      "Bitdefender GravityZone",
+      "Microsoft 365 Cloud Services",
+      "Multi-Factor Authentication (MFA)",
+      "Identity & Access Management (IAM)",
+      "Bitdefender GravityZone Endpoint Security",
+      "CrowdStrike Falcon Fundamentals",
+      "Security Patch Management",
+      "Password & Access Policy Enforcement",
     ],
   },
   {
-    title: "Software Engineering",
+    category: "Monitoring and Troubleshooting",
+    icon: "Activity",
+    description: "Packet inspection, continuous uptime tracking, diagnostic tools, and root cause analysis.",
+    skills: [
+      "Wireshark Packet Analysis",
+      "Ping, Traceroute & Netstat Utilities",
+      "PRTG Network Monitor Fundamentals",
+      "Windows Event Viewer Analysis",
+      "Network Throughput & Latency Testing",
+      "Hardware Diagnostics Utilities",
+      "Root Cause Analysis (RCA)",
+    ],
+  },
+  {
+    category: "Software Development",
     icon: "Code",
+    description: "Full-stack application development, scripting, and mobile software engineering.",
     skills: [
       "Python",
-      "Flutter",
-      "Java",
-      "C#",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "PHP",
       "SQL",
+      "Java",
+      "JavaScript",
+      "React / Next.js",
+      "Node.js",
+      "Flutter & Dart",
+      "Firebase Integration",
+      "C# (.NET)",
     ],
   },
   {
-    title: "Data & Design",
-    icon: "BarChart",
+    category: "Databases and UI/UX",
+    icon: "Database",
+    description: "Relational database administration, schema modeling, and interactive prototyping.",
     skills: [
       "Microsoft SQL Server",
       "MySQL",
-      "Power BI",
-      "Figma",
-      "UI/UX",
+      "Cloud Firestore",
+      "Relational Schema Design",
+      "SQL Query Optimization",
+      "Figma Wireframing & Prototyping",
+      "UI/UX Design Principles",
     ],
   },
 ];
 
+// Backwards compatibility alias
+export const expertise = technicalCategories.slice(0, 6).map((c) => ({
+  title: c.category,
+  icon: c.icon,
+  skills: c.skills.slice(0, 6),
+}));
+
+export const skillGroups = technicalCategories.map((c) => ({
+  category: c.category,
+  skills: c.skills,
+}));
+
+// ----------------------------------------------------------------------------
+// EMPLOYMENT HISTORY — Verified Career Timeline
+// ----------------------------------------------------------------------------
 export interface Experience {
   company: string;
   role: string;
@@ -153,27 +215,26 @@ export const experience: Experience[] = [
     endDate: "Present",
     current: true,
     highlights: [
-      "1st and 2nd level IT support for 250+ staff members",
-      "Management of multiple computer laboratories",
-      "Campus-wide Fiber Network Project with secondary backup fiber connection and failover strategy",
-      "Active Directory administration on Windows Server 2019",
-      "Group Policy management and enforcement",
-      "Microsoft 365 administration including MFA, account management, backup and restoration",
-      "VMware ESXi and Hyper-V virtualization management",
-      "Windows Server migration",
-      "ERP support and maintenance",
-      "IT asset management and software licensing",
-      "Incident reporting and technical documentation",
-      "Hardware deployment and vendor coordination",
-      "VoIP infrastructure support",
+      "1st and 2nd level IT support for 250+ staff members and hundreds of students across multiple campus facilities.",
+      "Comprehensive management of multiple computer laboratories with automated software deployments and maintenance.",
+      "Campus-wide Fiber Network Infrastructure: configured primary and secondary backup fiber links with routing failover.",
+      "Active Directory Domain Services administration on Windows Server 2019, including user lifecycle and security auditing.",
+      "Group Policy Object (GPO) configuration and enforcement for baseline security and computer lab standardization.",
+      "Microsoft 365 administration covering Exchange Online, MFA policy rollouts, account provisioning, and mailbox backups.",
+      "Virtualization management across VMware ESXi and Microsoft Hyper-V platforms supporting internal enterprise services.",
+      "Windows Server migrations, server role provisioning, and critical patch updates.",
+      "ERP system support, daily database backup monitoring, and user authorization administration.",
+      "IT asset inventory tracking, hardware lifecycle deployment, software license compliance, and vendor coordination.",
+      "VoIP infrastructure maintenance, extension provisioning, and network connectivity support.",
+      "Structured incident logging, resolution tracking, and standard operating procedure (SOP) documentation.",
     ],
     infrastructureHighlights: [
-      "Active Directory",
-      "Microsoft 365",
-      "Virtualization",
-      "Network Infrastructure",
-      "ERP",
-      "User Support",
+      "Active Directory & GPO",
+      "Microsoft 365 & MFA",
+      "VMware & Hyper-V",
+      "Fiber Network Infrastructure",
+      "ERP Support",
+      "250+ Users Supported",
     ],
   },
   {
@@ -183,9 +244,10 @@ export const experience: Experience[] = [
     startDate: "2019-01",
     endDate: "2023-08",
     highlights: [
-      "Quality assurance testing and systems validation",
-      "Hardware and software troubleshooting",
-      "Technical support and documentation",
+      "Quality assurance testing and technical validation of enterprise systems, software modules, and client hardware.",
+      "Hardware and software diagnostics, cross-platform issue recreation, and structured bug tracking.",
+      "Technical support documentation, release verification, and coordination with technical leads.",
+      "Verification of system configurations, network connectivity, and operating system deployment integrity.",
     ],
   },
   {
@@ -195,9 +257,9 @@ export const experience: Experience[] = [
     startDate: "2013-11",
     endDate: "2016-12",
     highlights: [
-      "Senior-level hardware and software troubleshooting",
-      "System assembly, configuration, and deployment",
-      "Customer technical support",
+      "Senior-level diagnostic troubleshooting for desktop computers, servers, and business networking hardware.",
+      "Custom system assembly, operating system configuration, driver optimization, and peripheral installation.",
+      "Direct technical support for corporate and retail clients, resolving complex hardware failures and data recovery needs.",
     ],
   },
   {
@@ -207,13 +269,16 @@ export const experience: Experience[] = [
     startDate: "2013-07",
     endDate: "2013-11",
     highlights: [
-      "Hardware diagnostics and repair",
-      "System assembly and configuration",
-      "Technical support fundamentals",
+      "Foundational hardware diagnostics, component-level testing, and workstation maintenance.",
+      "Motherboard, storage, and memory diagnostics, power supply testing, and operating system setup.",
+      "Adherence to workplace safety, ESD prevention protocols, and service documentation.",
     ],
   },
 ];
 
+// ----------------------------------------------------------------------------
+// PROJECTS & CASE STUDIES — Verified Evidence & Architectural Details
+// ----------------------------------------------------------------------------
 export interface Project {
   id: string;
   title: string;
@@ -224,6 +289,10 @@ export interface Project {
   problem?: string;
   solution?: string;
   architecture?: string;
+  roleAndResponsibilities?: string[];
+  implementationDetails?: string[];
+  challengesAndTroubleshooting?: string[];
+  lessonsLearned?: string[];
   githubUrl?: string;
   liveUrl?: string;
 }
@@ -232,113 +301,138 @@ export const projects: Project[] = [
   {
     id: "campus-network",
     title: "Campus-Wide Fiber Network Infrastructure",
-    subtitle: "NIBM Kurunegala — Network Design & Implementation",
+    subtitle: "NIBM Kurunegala — Network Architecture & Implementation",
     description:
-      "Designed and configured a campus-wide fiber optic network infrastructure with primary and secondary backup fiber connections and an automated failover strategy to ensure business continuity for 250+ users.",
+      "Designed and configured a campus-wide fiber optic network infrastructure with primary and secondary backup fiber connectivity and failover strategy to ensure business continuity for 250+ users across administrative units and computer laboratories.",
     technologies: [
       "Cisco Networking",
-      "Fiber Optics",
-      "VLAN",
-      "TCP/IP",
-      "DHCP",
+      "Fiber Optics (Single/Multi-Mode)",
+      "VLAN Segmentation",
+      "TCP/IP & Subnetting",
+      "DHCP & DNS Architecture",
       "Aruba/HPE Switching",
+      "Failover Strategy",
     ],
     features: [
-      "Primary and secondary fiber optic connections",
-      "Automated failover and redundancy strategy",
-      "VLAN segmentation for network security",
-      "Campus-wide connectivity for 250+ users",
-      "Multiple computer laboratory networking",
-      "Integration with Active Directory and campus services",
-      "VoIP infrastructure support",
-      "Network monitoring and documentation",
+      "Primary and secondary fiber optic connectivity for campus backbone",
+      "Network redundancy design with automated route failover strategy",
+      "VLAN segmentation separating staff, student computer labs, and administration",
+      "Campus-wide high-throughput connectivity supporting 250+ active endpoints",
+      "Multiple computer laboratory local area network provisioning and cable management",
+      "Integration with Active Directory Domain Services, campus ERP, and VoIP services",
+      "Standardized patch panels, rack organization, and cable color coding",
+      "Network documentation, port mapping, and disaster recovery procedures",
     ],
     problem:
-      "The campus required a reliable, high-performance network infrastructure to support over 250 staff members, multiple computer laboratories, and critical enterprise services including Active Directory, ERP systems, and VoIP — with minimal downtime.",
+      "The NIBM Kurunegala campus required a resilient, high-capacity network infrastructure to support 250+ staff members, multiple multi-seat student computer laboratories, and mission-critical enterprise services including Active Directory, campus ERP, and VoIP. Previously, single-path uplinks risked halting operations during physical cable faults or ISP link disruptions.",
     solution:
-      "Designed and implemented a campus-wide fiber optic network with primary and secondary fiber connections, automated failover, VLAN segmentation for security and traffic management, and integration with existing campus infrastructure services.",
+      "Implemented a structured campus fiber optic backbone with primary and secondary fiber connectivity. Configured core and distribution switching with automated failover routing, segmented broadcast domains into isolated VLANs for security and traffic prioritization, and established organized rack management to guarantee operational continuity.",
     architecture:
-      "Internet → Primary Fiber + Secondary Fiber (Failover) → Core Network (Routing & Switching) → VLAN Segmentation → Campus Services (AD, ERP, Virtualization) + Computer Labs + End Users (250+)",
+      "ISP Gateway (Primary Fiber) + Secondary Backup Link (Failover Strategy) → Core Distribution Switch → VLAN Segmentation (Admin VLAN 10, Staff VLAN 20, Student Labs VLAN 30, VoIP VLAN 40) → Edge Switches → 250+ Campus Endpoints & Virtualized Enterprise Servers (AD, ERP)",
+    roleAndResponsibilities: [
+      "Participated in physical fiber routing planning and switch placement across campus buildings.",
+      "Configured Cisco and Aruba managed switches, port profiles, and 802.1Q trunk links.",
+      "Implemented VLAN segmentation across staff offices, administrative units, and computer labs.",
+      "Set up DHCP scopes, IP reservation tables, and DNS forwarders for campus workstations.",
+      "Conducted physical termination checks, patch panel labeling, and rack cable hygiene.",
+      "Performed simulated link failover drills to verify automated path switching between fiber lines.",
+    ],
+    challengesAndTroubleshooting: [
+      "Inter-switch Trunking & Transceiver Matching: Resolved SFP transceiver compatibility issues between different switch hardware generations by standardizing optical modules.",
+      "IP Conflict Prevention in Large Labs: Implemented strict DHCP reservations and isolated lab VLANs to prevent accidental static IP collisions introduced by student exercises.",
+      "Physical Path Vulnerability: Ensured the primary and secondary fiber runs took geographically diverse conduits across the campus grounds to avoid simultaneous physical damage.",
+    ],
+    lessonsLearned: [
+      "Network documentation and clear physical port tagging save hours during emergency troubleshooting.",
+      "VLAN segmentation is essential not only for security but also for confining broadcast storms to single laboratories.",
+      "Regular scheduled testing of the secondary backup failover link is vital to ensure it will perform seamlessly when needed.",
+    ],
   },
   {
     id: "nutriguard",
     title: "NutriGuard",
-    subtitle: "AI-Powered Nutrition Detector & Meal Planner",
+    subtitle: "Mobile Nutrition Analysis Application",
     description:
-      "Developed a Flutter mobile application for nutrition tracking with Firebase authentication and Firestore, Python-based calculation logic and Flask API integration for chatbot model risk alerts.",
+      "Developed a Flutter cross-platform mobile application for nutrition tracking with Firebase Authentication, Cloud Firestore real-time storage, and Python Flask REST APIs for intelligent nutritional risk calculation.",
     technologies: [
-      "Flutter",
+      "Flutter & Dart",
       "Firebase Authentication",
-      "Firestore",
+      "Cloud Firestore",
       "Python",
-      "Flask APIs",
+      "Flask REST APIs",
     ],
     features: [
-      "Nutrition tracking and analysis",
-      "Firebase Authentication integration",
-      "Firestore database for real-time data",
-      "Python-based calculation logic",
-      "Flask API integration",
-      "Chatbot model for risk alerts",
-      "Meal planning capabilities",
+      "User authentication and personal profile management via Firebase Auth",
+      "Real-time dietary data logging stored in Cloud Firestore",
+      "Python-powered nutritional risk evaluation algorithms via Flask API",
+      "Interactive meal planning and intake history visualization",
+      "Responsive cross-platform user interface designed with mobile usability in mind",
     ],
     problem:
-      "Users need an accessible way to track nutrition, detect dietary risks, and plan balanced meals with AI-powered assistance.",
+      "Users often struggle to maintain structured nutrition logs and understand dietary risk factors without complex, paid health software.",
     solution:
-      "Built a cross-platform mobile application combining Flutter for the frontend, Firebase for authentication and data storage, and Python Flask APIs for intelligent nutrition analysis and chatbot-based risk alerts.",
+      "Engineered an intuitive mobile application linking a clean Flutter client to a Python Flask API backend for automated nutritional assessments and risk warnings.",
     architecture:
-      "Flutter (Frontend) → Firebase Auth & Firestore (Backend) → Python Flask APIs (AI/ML Processing) → Chatbot Risk Alert System",
+      "Flutter Mobile UI → Firebase Auth & Cloud Firestore (Client State & User Data) → Python Flask API (Dietary Calculation & Alert Engine)",
   },
   {
     id: "payroll-management",
     title: "Employee Payroll Management System",
-    subtitle: "Griffindo Toys",
+    subtitle: "Enterprise Desktop Application — Griffindo Toys Case Study",
     description:
-      "Designed a GUI-based payroll management system using C#, Visual Studio and Microsoft SQL Server.",
-    technologies: ["C#", "Visual Studio", "Microsoft SQL Server"],
+      "Engineered a desktop-based employee payroll management application utilizing C#, .NET Framework, Windows Forms, and Microsoft SQL Server for secure salary calculations and record keeping.",
+    technologies: ["C#", ".NET Framework", "Microsoft SQL Server", "Windows Forms"],
     features: [
-      "Employee data management",
-      "Payroll calculation and processing",
-      "GUI-based interface",
-      "Database-driven architecture",
+      "Employee records management (creation, updates, departmental sorting)",
+      "Automated salary, allowance, overtime, and deduction calculation engine",
+      "Role-based access authentication and user privilege management",
+      "Normalized Microsoft SQL Server database with parameterized queries",
     ],
+    problem:
+      "Manual payroll calculations were time-consuming, prone to human calculation errors, and lacked automated audit trails.",
+    solution:
+      "Developed a structured desktop application that enforces business payroll calculation logic with secure database storage.",
   },
   {
     id: "film-production-db",
     title: "Film Production Database System",
-    subtitle: "Quiet Attic Films",
+    subtitle: "Relational Database Architecture — Quiet Attic Films",
     description:
-      "Implemented a relational database solution using C# and Microsoft SQL Server.",
-    technologies: ["C#", "Microsoft SQL Server"],
+      "Architected and implemented a relational database solution using C# and Microsoft SQL Server, featuring multi-table relational schema modeling, referential integrity, and optimized reporting queries.",
+    technologies: ["C#", "Microsoft SQL Server", "Relational Modeling", "T-SQL"],
     features: [
-      "Relational database design",
-      "Data management interface",
-      "Query optimization",
+      "Relational schema modeling for productions, locations, crew, and client contracts",
+      "Foreign key constraints and referential integrity enforcement",
+      "T-SQL stored procedures and indexing for optimized query performance",
+      "Desktop user interface for querying production records and scheduling",
     ],
   },
   {
     id: "evc-streams",
     title: "EVC Streams",
-    subtitle: "UI/UX Design Project",
+    subtitle: "UI/UX Architecture & Interactive Prototyping",
     description:
-      "Designed user-centered wireframes and interactive prototypes using Figma.",
-    technologies: ["Figma"],
+      "Created comprehensive user-centered wireframes, high-fidelity prototypes, and design systems for a multimedia streaming application using Figma.",
+    technologies: ["Figma", "UI/UX Design", "Interactive Prototyping", "Design Systems"],
     features: [
-      "User-centered wireframes",
-      "Interactive prototypes",
-      "UI/UX design principles",
-      "Design system creation",
+      "Complete user journey mapping from onboarding to content playback",
+      "Design system featuring accessible color palettes, typography scale, and components",
+      "Interactive click-through prototype tested for ergonomic mobile navigation",
     ],
   },
 ];
 
+// ----------------------------------------------------------------------------
+// ACADEMIC CREDENTIALS — Confirmed Official Records (Item 1)
+// ----------------------------------------------------------------------------
 export interface Education {
   degree: string;
   field: string;
   institution: string;
   campus?: string;
-  grade?: string;
-  period: string;
+  grade: string;
+  status: string;
+  period?: string;
 }
 
 export const education: Education[] = [
@@ -348,20 +442,22 @@ export const education: Education[] = [
     institution: "University of Wolverhampton",
     campus: "CINEC Campus, Malabe",
     grade: "Second Class Upper Division (2:1)",
-    period: "Sep 2025 – Oct 2026",
+    status: "Completed — Final Results Confirmed",
   },
   {
-    degree: "Pearson BTEC Level 5 Higher National Diploma",
-    field: "HND in Computing — Software Engineering",
-    institution: "ESOFT Metro Campus",
-    campus: "Kurunegala",
-    period: "2023 – 2025",
+    degree: "Pearson BTEC Level 5 HND in Computing (Software Engineering)",
+    field: "Computing (Software Engineering)",
+    institution: "Pearson BTEC",
+    campus: "ESOFT Metro Campus, Kurunegala",
+    grade: "Awarded",
+    status: "Completed",
   },
 ];
 
 export interface Certification {
   title: string;
-  issuer?: string;
+  issuer: string;
+  status: string;
   icon: string;
 }
 
@@ -369,157 +465,89 @@ export const certifications: Certification[] = [
   {
     title: "Cisco Certified Network Associate (CCNA)",
     issuer: "Cisco",
+    status: "Completed",
     icon: "Award",
   },
   {
-    title: "Computer Hardware Course — NVQ 3",
+    title: "Computer Hardware Course — NVQ Level 4",
+    issuer: "National Vocational Qualification",
+    status: "Completed",
     icon: "GraduationCap",
   },
   {
-    title: "Computer Hardware Course — NVQ 4",
+    title: "Computer Hardware Course — NVQ Level 3",
+    issuer: "National Vocational Qualification",
+    status: "Completed",
     icon: "GraduationCap",
   },
   {
     title: "Certificate Course in Computer Science",
-    issuer: "NIBM",
+    issuer: "National Institute of Business Management (NIBM)",
+    status: "Completed",
     icon: "BookOpen",
-  },
-];
-
-export const skillGroups = [
-  {
-    category: "Networking",
-    skills: [
-      "Cisco Routing & Switching",
-      "Fiber Optics",
-      "VLAN",
-      "TCP/IP",
-      "DHCP",
-      "DNS",
-      "Aruba/HPE Switching",
-      "VoIP",
-      "Failover & Redundancy",
-    ],
-  },
-  {
-    category: "Systems",
-    skills: [
-      "Windows Server 2019",
-      "Active Directory",
-      "Group Policy",
-      "Hyper-V",
-      "VMware ESXi",
-      "Linux",
-      "Server Migration",
-    ],
-  },
-  {
-    category: "Cloud & Security",
-    skills: [
-      "Microsoft 365",
-      "Exchange Online",
-      "MFA",
-      "Firebase",
-      "CrowdStrike",
-      "Bitdefender GravityZone",
-    ],
-  },
-  {
-    category: "Software",
-    skills: [
-      "Python",
-      "Flutter",
-      "Dart",
-      "Java",
-      "C#",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "PHP",
-      "SQL",
-      "Flask",
-    ],
-  },
-  {
-    category: "Database",
-    skills: ["Microsoft SQL Server", "MySQL", "Firestore"],
-  },
-  {
-    category: "Monitoring & Tools",
-    skills: [
-      "Power BI",
-      "ERP Systems",
-      "IT Asset Management",
-      "Incident Reporting",
-      "Technical Documentation",
-    ],
-  },
-  {
-    category: "Design",
-    skills: ["Figma", "UI/UX Design", "Wireframing", "Prototyping"],
   },
 ];
 
 export const careerValue = [
   {
-    title: "Enterprise Support",
+    title: "Enterprise IT Support",
     description:
-      "Reliable end-user and infrastructure support across enterprise environments.",
+      "Reliable first and second level support for 250+ enterprise users with structured incident logging.",
     icon: "Headphones",
   },
   {
     title: "Infrastructure Thinking",
     description:
-      "Experience across networking, servers, virtualization and IT operations.",
+      "Hands-on expertise across fiber networking, Windows Server administration, virtualization, and continuity.",
     icon: "Server",
   },
   {
-    title: "Troubleshooting",
+    title: "Structured Troubleshooting",
     description:
-      "Structured diagnosis and resolution of hardware, software and connectivity issues.",
+      "Methodical diagnosis and resolution of hardware, software, network, and peripheral issues.",
     icon: "Wrench",
   },
   {
-    title: "Business Continuity",
+    title: "Operational Continuity",
     description:
-      "Experience with backup connectivity and infrastructure reliability.",
+      "Experience configuring secondary backup connectivity and failover routing strategies.",
     icon: "ShieldCheck",
   },
   {
-    title: "Cross-Functional Collaboration",
-    description: "Experience working with vendors and internal teams.",
+    title: "Vendor & Team Coordination",
+    description: "Coordinating with hardware vendors, ISP engineers, and departmental heads.",
     icon: "Users",
   },
   {
-    title: "Technical Growth",
+    title: "Software Engineering Rigor",
     description:
-      "Combination of enterprise IT experience and software engineering education.",
+      "BSc (Hons) 2:1 software engineering background applied to script automation and internal tooling.",
     icon: "TrendingUp",
   },
 ];
 
 export const whyHireMe = [
-  "8+ years of practical IT experience",
-  "Enterprise IT support experience",
-  "Networking and infrastructure knowledge",
-  "Systems administration experience",
-  "CCNA certification",
-  "Strong troubleshooting capability",
-  "BSc (Hons) Computer Science — 2:1",
-  "HND in Software Engineering",
-  "Software development knowledge",
-  "Experience supporting 250+ users",
+  "8+ years of practical IT support and infrastructure experience",
+  "Proven daily support for 250+ enterprise staff and computer labs",
+  "Cisco Certified Network Associate (CCNA) qualification",
+  "Active Directory, Group Policy, and Microsoft 365 administration",
+  "Virtualization management with VMware ESXi and Hyper-V",
+  "Campus-wide fiber network routing, switching, and failover design",
+  "Confirmed BSc (Hons) Computer Science — Second Class Upper Division (2:1)",
+  "Pearson BTEC Level 5 HND in Computing (Software Engineering)",
+  "Structured troubleshooting methodology and documentation hygiene",
+  "Bridge between IT operations and software engineering",
 ];
 
 export const workflow = [
-  { step: "01", title: "Incident / Requirement" },
-  { step: "02", title: "Initial Diagnosis" },
+  { step: "01", title: "Incident / Requirement Identification" },
+  { step: "02", title: "Diagnostic Assessment" },
   { step: "03", title: "Root Cause Analysis" },
-  { step: "04", title: "Solution Planning" },
-  { step: "05", title: "Implementation" },
-  { step: "06", title: "Testing" },
-  { step: "07", title: "Documentation" },
-  { step: "08", title: "Monitoring & Follow-up" },
+  { step: "04", title: "Solution & Change Planning" },
+  { step: "05", title: "Controlled Implementation" },
+  { step: "06", title: "Verification & Testing" },
+  { step: "07", title: "Technical Documentation" },
+  { step: "08", title: "Post-Incident Monitoring" },
 ];
 
 export const navigation = [

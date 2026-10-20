@@ -115,28 +115,28 @@ export default function Projects() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
                   {[
                     {
-                      label: "Users Supported",
+                      label: "Campus Scale",
                       value: "250+ Endpoints",
                       icon: ShieldCheck,
-                      desc: "Staff & lab network",
+                      desc: "Staff workstations & computer labs",
                     },
                     {
-                      label: "Fiber Backbone",
-                      value: "Dual Redundancy",
+                      label: "Fiber Connectivity",
+                      value: "Primary & Backup",
                       icon: Zap,
-                      desc: "Primary & backup link",
+                      desc: "Dual physical fiber links",
                     },
                     {
-                      label: "Failover Strategy",
-                      value: "Zero-Downtime",
+                      label: "Resilience Strategy",
+                      value: "Routing Failover",
                       icon: Activity,
-                      desc: "Automated traffic switch",
+                      desc: "Automated route switching",
                     },
                     {
-                      label: "Segmentation",
-                      value: "VLAN Isolated",
+                      label: "Traffic Management",
+                      value: "VLAN Segmented",
                       icon: Layers,
-                      desc: "AD, VoIP & computer labs",
+                      desc: "Admin, staff, labs & VoIP",
                     },
                   ].map((stat, i) => (
                     <div

@@ -136,7 +136,7 @@ export default function Footer() {
         >
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
-            <span>Operational &bull; 99.9% Uptime</span>
+            <span>IT Infrastructure &bull; Systems Operations</span>
             <span className="mx-1 text-slate-600">|</span>
             <span>&copy; {currentYear} {profile.name}</span>
           </div>

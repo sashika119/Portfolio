@@ -424,28 +424,28 @@ export default function Hero() {
             {/* Quick badges */}
             <motion.div
               variants={itemVariants}
-              className="flex flex-wrap gap-2 mb-8"
+              className="flex flex-wrap gap-2.5 mb-8"
             >
               {[
                 { icon: Award, text: "CCNA Certified" },
-                { icon: GraduationCap, text: "BSc (Hons) — 2:1" },
+                { icon: GraduationCap, text: "BSc (Hons) Computer Science — 2:1" },
               ].map((badge) => (
                 <motion.span
                   key={badge.text}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold"
                   style={{
                     background: "var(--color-bg-tertiary)",
                     color: "var(--color-text-secondary)",
                     border: "1px solid var(--color-border)",
                   }}
                   whileHover={{
-                    scale: 1.05,
+                    scale: 1.04,
                     borderColor: "var(--color-accent-border)",
                   }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   <badge.icon
-                    size={12}
+                    size={13}
                     style={{ color: "var(--color-accent)" }}
                   />
                   {badge.text}
@@ -460,11 +460,12 @@ export default function Hero() {
             >
               <motion.a
                 href={profile.cvPath}
-                download
+                download="Sashika-Chandrasekara-CV.pdf"
                 className="btn-primary"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                aria-label="Download Sashika Chandrasekara CV as PDF"
               >
                 <Download size={16} />
                 Download CV
@@ -475,6 +476,7 @@ export default function Hero() {
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                aria-label="Jump to Projects and Case Studies Section"
               >
                 <FolderOpen size={16} />
                 View Projects
@@ -485,6 +487,7 @@ export default function Hero() {
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                aria-label="Jump to Contact Form Section"
               >
                 <Mail size={16} />
                 Contact Me

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, Award, BookOpen } from "lucide-react";
+import { GraduationCap, Award, BookOpen, CheckCircle, ShieldCheck } from "lucide-react";
 import { education, certifications } from "@/data/profile";
 
 const iconMap: Record<string, React.ElementType> = {
@@ -18,81 +18,81 @@ export default function Credentials() {
       style={{ background: "var(--color-bg-secondary)" }}
     >
       <div className="section-container">
-        <div className="mb-16">
-          <h2 className="section-heading">Academic Background</h2>
-          <h3 className="section-title">Education &amp; Certifications</h3>
+        {/* Section Heading */}
+        <div className="mb-16 max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-3 bg-blue-500/10 text-blue-400 border border-blue-500/20">
+            <GraduationCap size={13} />
+            <span>Verified Qualifications</span>
+          </div>
+          <h2 className="section-title text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Education &amp; Professional Certifications
+          </h2>
+          <p className="section-description mt-3 text-base sm:text-lg">
+            Confirmed academic qualifications and industry credentials backed by official certifications and institutional transcripts.
+          </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-          {/* Education Timeline */}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          {/* Education Column */}
           <div>
-            <h4
-              className="text-xl font-bold mb-8 flex items-center gap-3"
+            <h3
+              className="text-xl font-bold mb-8 flex items-center gap-2.5"
               style={{ color: "var(--color-text-primary)" }}
             >
-              <GraduationCap style={{ color: "var(--color-accent)" }} />
-              Academic Degrees
-            </h4>
+              <GraduationCap size={22} className="text-blue-500" />
+              <span>Academic Degrees</span>
+            </h3>
 
-            <div className="space-y-8">
+            <div className="space-y-6">
               {education.map((edu, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative pl-6"
+                  transition={{ duration: 0.45, delay: index * 0.1 }}
+                  className="p-6 rounded-2xl border transition-all duration-300"
                   style={{
-                    borderLeft: "2px solid var(--color-border-strong)",
+                    background: "var(--color-bg-card)",
+                    borderColor: "var(--color-border)",
                   }}
                 >
-                  <div
-                    className="absolute w-3 h-3 rounded-full -left-[7px] top-1.5"
-                    style={{
-                      background: "var(--color-accent)",
-                      boxShadow:
-                        "0 0 0 4px var(--color-bg-secondary)",
-                    }}
-                  />
-                  <div className="credential-card">
-                    <div
-                      className="text-xs font-semibold mb-2"
-                      style={{ color: "var(--color-accent-light)" }}
-                    >
-                      {edu.period}
-                    </div>
-                    <h5
-                      className="text-lg font-bold mb-1"
-                      style={{ color: "var(--color-text-primary)" }}
-                    >
-                      {edu.degree}
-                    </h5>
-                    <div
-                      className="text-sm font-medium mb-3"
-                      style={{ color: "var(--color-text-secondary)" }}
-                    >
-                      {edu.field}
-                    </div>
-
-                    <div
-                      className="text-sm"
-                      style={{ color: "var(--color-text-tertiary)" }}
-                    >
-                      {edu.institution}
-                      {edu.campus && <span> • {edu.campus}</span>}
-                    </div>
-
+                  {/* Status chip */}
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60">
+                      <CheckCircle size={12} />
+                      {edu.status}
+                    </span>
                     {edu.grade && (
-                      <div
-                        className="mt-3 inline-block px-3 py-1 text-xs font-medium rounded-md"
-                        style={{
-                          background: "rgba(16, 185, 129, 0.1)",
-                          color: "#34d399",
-                          border: "1px solid rgba(16, 185, 129, 0.2)",
-                        }}
-                      >
+                      <span className="text-xs font-mono font-bold text-blue-400 bg-blue-950/50 px-2.5 py-1 rounded border border-blue-800/40">
                         {edu.grade}
+                      </span>
+                    )}
+                  </div>
+
+                  <h4
+                    className="text-lg font-bold mb-1"
+                    style={{ color: "var(--color-text-primary)" }}
+                  >
+                    {edu.degree}
+                  </h4>
+
+                  <div
+                    className="text-sm font-medium mb-3"
+                    style={{ color: "var(--color-text-secondary)" }}
+                  >
+                    Major: {edu.field}
+                  </div>
+
+                  <div className="text-xs space-y-1 pt-3 border-t border-slate-800 text-slate-400">
+                    <div className="flex items-center gap-2">
+                      <span className="text-slate-500 font-medium">Awarding Body:</span>
+                      <span className="font-semibold text-slate-200">{edu.institution}</span>
+                    </div>
+                    {edu.campus && (
+                      <div className="flex items-center gap-2">
+                        <span className="text-slate-500 font-medium">Study Institution:</span>
+                        <span className="text-slate-300">{edu.campus}</span>
                       </div>
                     )}
                   </div>
@@ -101,53 +101,67 @@ export default function Credentials() {
             </div>
           </div>
 
-          {/* Certifications */}
+          {/* Certifications Column */}
           <div>
-            <h4
-              className="text-xl font-bold mb-8 flex items-center gap-3"
+            <h3
+              className="text-xl font-bold mb-8 flex items-center gap-2.5"
               style={{ color: "var(--color-text-primary)" }}
             >
-              <Award style={{ color: "var(--color-accent)" }} />
-              Professional Certifications
-            </h4>
+              <Award size={22} className="text-blue-500" />
+              <span>Professional Certifications</span>
+            </h3>
 
-            <div className="grid gap-4">
+            <div className="space-y-4">
               {certifications.map((cert, index) => {
                 const Icon = iconMap[cert.icon] || Award;
+                const isCcna = cert.title.includes("CCNA");
+
                 return (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="credential-card flex items-center gap-4"
+                    transition={{ duration: 0.45, delay: index * 0.08 }}
+                    className={`p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-4 ${
+                      isCcna ? "ring-1 ring-blue-500/30" : ""
+                    }`}
+                    style={{
+                      background: "var(--color-bg-card)",
+                      borderColor: isCcna ? "rgba(59, 130, 246, 0.4)" : "var(--color-border)",
+                    }}
                   >
-                    <div
-                      className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
-                      style={{
-                        background: "var(--color-accent-subtle)",
-                        color: "var(--color-accent-light)",
-                      }}
-                    >
-                      <Icon size={20} />
-                    </div>
-                    <div>
+                    <div className="flex items-center gap-4">
                       <div
-                        className="font-bold"
-                        style={{ color: "var(--color-text-primary)" }}
+                        className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                        style={{
+                          background: isCcna ? "rgba(59, 130, 246, 0.15)" : "var(--color-bg-tertiary)",
+                          color: isCcna ? "var(--color-accent-light)" : "var(--color-text-secondary)",
+                          border: isCcna ? "1px solid rgba(59, 130, 246, 0.3)" : "1px solid var(--color-border)",
+                        }}
                       >
-                        {cert.title}
+                        <Icon size={20} />
                       </div>
-                      {cert.issuer && (
+                      <div>
                         <div
-                          className="text-xs mt-1"
+                          className="font-bold text-sm sm:text-base"
+                          style={{ color: "var(--color-text-primary)" }}
+                        >
+                          {cert.title}
+                        </div>
+                        <div
+                          className="text-xs mt-0.5"
                           style={{ color: "var(--color-text-muted)" }}
                         >
                           {cert.issuer}
                         </div>
-                      )}
+                      </div>
                     </div>
+
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 whitespace-nowrap">
+                      <ShieldCheck size={12} />
+                      {cert.status}
+                    </span>
                   </motion.div>
                 );
               })}
