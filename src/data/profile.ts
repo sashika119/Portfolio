@@ -25,8 +25,10 @@ export const profile = {
   cvPath: "/Sashika-Chandrasekara-CV.pdf",
   photoUrl: "/profile.jpg",
   availability: "Open to Opportunities",
+  heroHeadline:
+    "Building Reliable IT Infrastructure. Securing Systems. Enabling Business Continuity.",
   heroStatement:
-    "Results-driven IT Professional with 8+ years of experience in IT Support, Systems Administration, Network Infrastructure and Enterprise IT Operations.",
+    "IT Infrastructure & Systems Professional with 8+ years of experience in enterprise IT support, networking, systems administration, virtualization, and IT operations.",
 } as const;
 
 export const metrics = [
@@ -227,6 +229,37 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "campus-network",
+    title: "Campus-Wide Fiber Network Infrastructure",
+    subtitle: "NIBM Kurunegala — Network Design & Implementation",
+    description:
+      "Designed and configured a campus-wide fiber optic network infrastructure with primary and secondary backup fiber connections and an automated failover strategy to ensure business continuity for 250+ users.",
+    technologies: [
+      "Cisco Networking",
+      "Fiber Optics",
+      "VLAN",
+      "TCP/IP",
+      "DHCP",
+      "Aruba/HPE Switching",
+    ],
+    features: [
+      "Primary and secondary fiber optic connections",
+      "Automated failover and redundancy strategy",
+      "VLAN segmentation for network security",
+      "Campus-wide connectivity for 250+ users",
+      "Multiple computer laboratory networking",
+      "Integration with Active Directory and campus services",
+      "VoIP infrastructure support",
+      "Network monitoring and documentation",
+    ],
+    problem:
+      "The campus required a reliable, high-performance network infrastructure to support over 250 staff members, multiple computer laboratories, and critical enterprise services including Active Directory, ERP systems, and VoIP — with minimal downtime.",
+    solution:
+      "Designed and implemented a campus-wide fiber optic network with primary and secondary fiber connections, automated failover, VLAN segmentation for security and traffic management, and integration with existing campus infrastructure services.",
+    architecture:
+      "Internet → Primary Fiber + Secondary Fiber (Failover) → Core Network (Routing & Switching) → VLAN Segmentation → Campus Services (AD, ERP, Virtualization) + Computer Labs + End Users (250+)",
+  },
   {
     id: "nutriguard",
     title: "NutriGuard",
@@ -493,9 +526,8 @@ export const navigation = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
-  { label: "Infrastructure", href: "#infrastructure" },
-  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Education", href: "#education" },
+  { label: "Projects", href: "#projects" },
+  { label: "Credentials", href: "#credentials" },
   { label: "Contact", href: "#contact" },
 ] as const;

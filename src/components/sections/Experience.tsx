@@ -10,35 +10,37 @@ export default function Experience() {
       <div className="section-container">
         <div className="mb-16 max-w-3xl">
           <h2 className="section-heading">Career Timeline</h2>
-          <h3 className="section-title">Enterprise IT Experience</h3>
+          <h3 className="section-title">Professional Experience</h3>
           <p className="section-description">
-            Over 8 years of progression in IT support, systems administration, and infrastructure management roles.
+            Over 8 years of progression across IT support, systems
+            administration, and infrastructure management roles.
           </p>
         </div>
 
         <div className="relative">
           {/* Timeline Line */}
-          <div
-            className="absolute left-0 md:left-8 top-0 bottom-0 w-px"
-            style={{ background: "var(--color-border-strong)" }}
-          />
+          <div className="timeline-line" />
 
-          <div className="space-y-12">
+          <div className="space-y-10">
             {experience.map((exp, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
                 className="relative pl-8 md:pl-24"
               >
                 {/* Timeline Dot */}
                 <div
-                  className="absolute left-[-4px] md:left-[28px] top-1.5 w-2 h-2 rounded-full"
+                  className="absolute left-[-4px] md:left-[28px] top-1.5 w-2.5 h-2.5 rounded-full"
                   style={{
-                    background: exp.current ? "var(--color-accent)" : "var(--color-text-muted)",
-                    boxShadow: exp.current ? "0 0 0 4px var(--color-accent-subtle)" : "0 0 0 4px var(--color-bg-primary)",
+                    background: exp.current
+                      ? "var(--color-accent)"
+                      : "var(--color-text-muted)",
+                    boxShadow: exp.current
+                      ? "0 0 0 4px var(--color-accent-subtle)"
+                      : "0 0 0 4px var(--color-bg-primary)",
                   }}
                 />
 
@@ -104,27 +106,20 @@ export default function Experience() {
 
                   {exp.infrastructureHighlights && (
                     <div
-                      className="mt-8 pt-6 border-t"
+                      className="mt-6 pt-5 border-t"
                       style={{ borderColor: "var(--color-border)" }}
                     >
                       <h5
-                        className="text-xs font-bold uppercase tracking-wider mb-4"
+                        className="text-xs font-bold uppercase tracking-wider mb-3"
                         style={{ color: "var(--color-text-tertiary)" }}
                       >
-                        Enterprise Infrastructure Highlights
+                        Technical Environment
                       </h5>
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap gap-2">
                         {exp.infrastructureHighlights.map((tech, tIndex) => (
-                          <div key={tIndex} className="flex items-center">
-                            <span className="skill-tag">{tech}</span>
-                            {tIndex < exp.infrastructureHighlights!.length - 1 && (
-                              <ChevronRight
-                                size={14}
-                                className="mx-1"
-                                style={{ color: "var(--color-text-muted)" }}
-                              />
-                            )}
-                          </div>
+                          <span key={tIndex} className="skill-tag">
+                            {tech}
+                          </span>
                         ))}
                       </div>
                     </div>

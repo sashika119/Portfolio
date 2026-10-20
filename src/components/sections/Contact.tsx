@@ -2,9 +2,10 @@
 
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Download } from "lucide-react";
+import { LinkedinIcon, GithubIcon } from "@/components/icons";
 import { profile } from "@/data/profile";
-import emailjs from '@emailjs/browser';
+import emailjs from "@emailjs/browser";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,20 +21,20 @@ export default function Contact() {
     if (form.current) {
       emailjs
         .sendForm(
-          'service_p09cgw8', // Service ID
-          'template_ywmwiec', // Template ID
+          "service_p09cgw8", // Service ID
+          "template_ywmwiec", // Template ID
           form.current,
-          'h36uF58lDHpgt9FYj' // Public Key
+          "h36uF58lDHpgt9FYj" // Public Key
         )
         .then(
-          (result) => {
+          () => {
             setIsSubmitting(false);
             setIsSubmitted(true);
+            if (form.current) form.current.reset();
             setTimeout(() => setIsSubmitted(false), 5000);
-            e.currentTarget.reset();
           },
-          (error) => {
-            console.error(error.text);
+          (err) => {
+            console.error(err.text);
             setIsSubmitting(false);
             setError(true);
             setTimeout(() => setError(false), 5000);
@@ -51,14 +52,15 @@ export default function Contact() {
         borderTop: "1px solid var(--color-border)",
       }}
     >
-      {/* Background elements */}
+      {/* Accent line */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-px opacity-50"
         style={{
-          background: "linear-gradient(90deg, transparent, var(--color-accent), transparent)",
+          background:
+            "linear-gradient(90deg, transparent, var(--color-accent), transparent)",
         }}
       />
-      
+
       <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Left Column: Contact Info */}
@@ -69,71 +71,190 @@ export default function Contact() {
             transition={{ duration: 0.5 }}
           >
             <h2
-              className="text-3xl lg:text-5xl font-black mb-6"
+              className="text-3xl lg:text-4xl font-black mb-6"
               style={{ color: "var(--color-text-primary)" }}
             >
-              Let&apos;s Work Together!
+              Get in Touch
             </h2>
-            
+
             <p
-              className="text-lg mb-10 leading-relaxed"
+              className="text-base lg:text-lg mb-10 leading-relaxed"
               style={{ color: "var(--color-text-secondary)" }}
             >
-              I&apos;m currently open to new opportunities in IT Infrastructure, Systems Administration, Network Engineering, and Cloud technologies. Whether you want to discuss a role, a project, or just say hi, feel free to reach out!
+              I&apos;m open to opportunities in IT Infrastructure, Systems
+              Administration, and Network Engineering. Feel free to reach out to
+              discuss a role, a project, or a collaboration.
             </p>
-            
-            <div className="space-y-6">
-              {/* Phone */}
+
+            <div className="space-y-6 mb-10">
+              {/* Email */}
               <div className="flex items-center gap-4">
-                <div 
-                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: "var(--color-bg-tertiary)", color: "var(--color-accent)" }}
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{
+                    background: "var(--color-bg-tertiary)",
+                    color: "var(--color-accent)",
+                  }}
                 >
-                  <Phone size={24} />
+                  <Mail size={20} />
                 </div>
                 <div>
-                  <div className="font-semibold" style={{ color: "var(--color-text-primary)" }}>Phone</div>
-                  <div className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
-                    <a href={`tel:${profile.phone}`} className="hover:underline transition-colors hover:text-blue-400">
-                      {profile.phone}
-                    </a>
+                  <div
+                    className="font-semibold text-sm"
+                    style={{ color: "var(--color-text-primary)" }}
+                  >
+                    Email
                   </div>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="text-sm transition-colors"
+                    style={{ color: "var(--color-text-secondary)" }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.color = "var(--color-accent)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.color =
+                        "var(--color-text-secondary)";
+                    }}
+                  >
+                    {profile.email}
+                  </a>
                 </div>
               </div>
 
-              {/* Email */}
+              {/* Phone */}
               <div className="flex items-center gap-4">
-                <div 
-                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: "var(--color-bg-tertiary)", color: "var(--color-accent)" }}
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{
+                    background: "var(--color-bg-tertiary)",
+                    color: "var(--color-accent)",
+                  }}
                 >
-                  <Mail size={24} />
+                  <Phone size={20} />
                 </div>
                 <div>
-                  <div className="font-semibold" style={{ color: "var(--color-text-primary)" }}>Email</div>
-                  <div className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
-                    <a href={`mailto:${profile.email}`} className="hover:underline transition-colors hover:text-blue-400">
-                      {profile.email}
-                    </a>
+                  <div
+                    className="font-semibold text-sm"
+                    style={{ color: "var(--color-text-primary)" }}
+                  >
+                    Phone
                   </div>
+                  <a
+                    href={`tel:${profile.phone}`}
+                    className="text-sm transition-colors"
+                    style={{ color: "var(--color-text-secondary)" }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.color = "var(--color-accent)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.color =
+                        "var(--color-text-secondary)";
+                    }}
+                  >
+                    {profile.phone}
+                  </a>
                 </div>
               </div>
 
               {/* Location */}
               <div className="flex items-center gap-4">
-                <div 
-                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: "var(--color-bg-tertiary)", color: "var(--color-accent)" }}
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{
+                    background: "var(--color-bg-tertiary)",
+                    color: "var(--color-accent)",
+                  }}
                 >
-                  <MapPin size={24} />
+                  <MapPin size={20} />
                 </div>
                 <div>
-                  <div className="font-semibold" style={{ color: "var(--color-text-primary)" }}>Location</div>
-                  <div className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>
+                  <div
+                    className="font-semibold text-sm"
+                    style={{ color: "var(--color-text-primary)" }}
+                  >
+                    Location
+                  </div>
+                  <div
+                    className="text-sm"
+                    style={{ color: "var(--color-text-secondary)" }}
+                  >
                     {profile.location}
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Social & CV Links */}
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
+                style={{
+                  background: "var(--color-bg-tertiary)",
+                  color: "var(--color-text-secondary)",
+                  border: "1px solid var(--color-border)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor =
+                    "var(--color-accent-border)";
+                  e.currentTarget.style.color = "var(--color-accent)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = "var(--color-border)";
+                  e.currentTarget.style.color = "var(--color-text-secondary)";
+                }}
+              >
+                <LinkedinIcon size={16} />
+                LinkedIn
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
+                style={{
+                  background: "var(--color-bg-tertiary)",
+                  color: "var(--color-text-secondary)",
+                  border: "1px solid var(--color-border)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor =
+                    "var(--color-accent-border)";
+                  e.currentTarget.style.color = "var(--color-accent)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = "var(--color-border)";
+                  e.currentTarget.style.color = "var(--color-text-secondary)";
+                }}
+              >
+                <GithubIcon size={16} />
+                GitHub
+              </a>
+              <a
+                href={profile.cvPath}
+                download
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
+                style={{
+                  background: "var(--color-accent-subtle)",
+                  color: "var(--color-accent)",
+                  border: "1px solid var(--color-accent-border)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "var(--color-accent)";
+                  e.currentTarget.style.color = "white";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background =
+                    "var(--color-accent-subtle)";
+                  e.currentTarget.style.color = "var(--color-accent)";
+                }}
+              >
+                <Download size={16} />
+                Download CV
+              </a>
             </div>
           </motion.div>
 
@@ -149,20 +270,24 @@ export default function Contact() {
               border: "1px solid var(--color-border)",
             }}
           >
-            <form ref={form} onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <form ref={form} onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Full Name */}
-                <div className="space-y-2">
-                  <label htmlFor="name" className="text-sm font-medium flex items-center gap-2" style={{ color: "var(--color-text-secondary)" }}>
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-name"
+                    className="text-sm font-medium"
+                    style={{ color: "var(--color-text-secondary)" }}
+                  >
                     Full Name
                   </label>
                   <input
                     type="text"
-                    id="name"
+                    id="contact-name"
                     name="user_name"
                     required
                     placeholder="John Doe"
-                    className="w-full px-4 py-3 rounded-xl outline-none transition-colors border"
+                    className="w-full px-4 py-3 rounded-xl outline-none transition-all border"
                     style={{
                       background: "var(--color-bg-primary)",
                       borderColor: "var(--color-border)",
@@ -172,17 +297,21 @@ export default function Contact() {
                 </div>
 
                 {/* Email Address */}
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium flex items-center gap-2" style={{ color: "var(--color-text-secondary)" }}>
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-email"
+                    className="text-sm font-medium"
+                    style={{ color: "var(--color-text-secondary)" }}
+                  >
                     Email Address
                   </label>
                   <input
                     type="email"
-                    id="email"
+                    id="contact-email"
                     name="user_email"
                     required
                     placeholder="john@example.com"
-                    className="w-full px-4 py-3 rounded-xl outline-none transition-colors border"
+                    className="w-full px-4 py-3 rounded-xl outline-none transition-all border"
                     style={{
                       background: "var(--color-bg-primary)",
                       borderColor: "var(--color-border)",
@@ -192,37 +321,22 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Phone Number */}
-              <div className="space-y-2">
-                <label htmlFor="phone" className="text-sm font-medium flex items-center gap-2" style={{ color: "var(--color-text-secondary)" }}>
-                  Phone Number (Optional)
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="user_phone"
-                  placeholder="+94 XXX XXX XXX"
-                  className="w-full px-4 py-3 rounded-xl outline-none transition-colors border"
-                  style={{
-                    background: "var(--color-bg-primary)",
-                    borderColor: "var(--color-border)",
-                    color: "var(--color-text-primary)",
-                  }}
-                />
-              </div>
-
               {/* Subject */}
-              <div className="space-y-2">
-                <label htmlFor="subject" className="text-sm font-medium flex items-center gap-2" style={{ color: "var(--color-text-secondary)" }}>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="contact-subject"
+                  className="text-sm font-medium"
+                  style={{ color: "var(--color-text-secondary)" }}
+                >
                   Subject
                 </label>
                 <input
                   type="text"
-                  id="subject"
+                  id="contact-subject"
                   name="subject"
                   required
-                  placeholder="Project Inquiry or Job Opportunity"
-                  className="w-full px-4 py-3 rounded-xl outline-none transition-colors border"
+                  placeholder="Job Opportunity / Project Inquiry"
+                  className="w-full px-4 py-3 rounded-xl outline-none transition-all border"
                   style={{
                     background: "var(--color-bg-primary)",
                     borderColor: "var(--color-border)",
@@ -232,17 +346,21 @@ export default function Contact() {
               </div>
 
               {/* Message */}
-              <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-medium flex items-center gap-2" style={{ color: "var(--color-text-secondary)" }}>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="contact-message"
+                  className="text-sm font-medium"
+                  style={{ color: "var(--color-text-secondary)" }}
+                >
                   Message
                 </label>
                 <textarea
-                  id="message"
+                  id="contact-message"
                   name="message"
                   required
                   rows={4}
-                  placeholder="Tell me about your project or inquiry..."
-                  className="w-full px-4 py-3 rounded-xl outline-none transition-colors border resize-none"
+                  placeholder="Tell me about the opportunity or inquiry..."
+                  className="w-full px-4 py-3 rounded-xl outline-none transition-all border resize-none"
                   style={{
                     background: "var(--color-bg-primary)",
                     borderColor: "var(--color-border)",
@@ -256,10 +374,12 @@ export default function Contact() {
                 type="submit"
                 disabled={isSubmitting || isSubmitted}
                 className={`btn-primary w-full justify-center px-6 py-4 rounded-xl flex items-center gap-2 transition-all ${
-                  error ? 'bg-red-500/10 text-red-500 hover:bg-red-500/20' : ''
+                  error
+                    ? "bg-red-500/10 text-red-500 hover:bg-red-500/20"
+                    : ""
                 } disabled:opacity-70`}
                 style={{
-                  boxShadow: error ? 'none' : "var(--shadow-accent)",
+                  boxShadow: error ? "none" : "var(--shadow-accent)",
                 }}
               >
                 {isSubmitting ? (

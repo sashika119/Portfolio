@@ -35,6 +35,8 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.6);
   --shadow-accent: 0 4px 20px rgba(59, 130, 246, 0.15);
 
   --font-sans: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
@@ -75,6 +77,8 @@
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.1);
+  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.12);
   --shadow-accent: 0 4px 20px rgba(37, 99, 235, 0.1);
 }
 
@@ -197,6 +201,17 @@ body {
 }
 
 /* ============================================================================
+   GLASS MORPHISM
+   ============================================================================ */
+
+.glass {
+  background: color-mix(in srgb, var(--color-bg-card) 70%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+}
+
+/* ============================================================================
    GRADIENT TEXT
    ============================================================================ */
 
@@ -271,6 +286,11 @@ body {
   transform: translateY(-1px);
 }
 
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
 .btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -291,6 +311,10 @@ body {
   border-color: var(--color-accent);
   color: var(--color-accent);
   background: var(--color-accent-subtle);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
 }
 
 /* ============================================================================
@@ -336,4 +360,137 @@ body {
   color: var(--color-text-secondary);
   max-width: 640px;
   line-height: 1.7;
+}
+
+/* ============================================================================
+   CURSOR SPOTLIGHT (Desktop Only)
+   ============================================================================ */
+
+.hero-spotlight {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  filter: blur(40px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-spotlight {
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   FORM INPUT STYLES
+   ============================================================================ */
+
+input:focus,
+textarea:focus {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ============================================================================
+   HERO BACKGROUND GRID
+   ============================================================================ */
+
+.hero-bg-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--color-border) 1px, transparent 0);
+  background-size: 48px 48px;
+  opacity: 0.4;
+}
+
+/* ============================================================================
+   CREDENTIAL CARD
+   ============================================================================ */
+
+.credential-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.credential-card:hover {
+  border-color: var(--color-accent-border);
+  background: var(--color-bg-card-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================================================
+   TIMELINE CONNECTOR
+   ============================================================================ */
+
+.timeline-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-accent-border),
+    var(--color-border-strong),
+    transparent
+  );
+}
+
+@media (min-width: 768px) {
+  .timeline-line {
+    left: 2rem;
+  }
+}
+
+/* ============================================================================
+   SKILL CATEGORY CARD
+   ============================================================================ */
+
+.skill-category-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-category-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-category-card:hover {
+  border-color: var(--color-accent-border);
+  background: var(--color-bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-accent);
+}
+
+.skill-category-card:hover::before {
+  opacity: 1;
+}
+
+.back-link:hover {
+  color: var(--color-accent) !important;
 }
