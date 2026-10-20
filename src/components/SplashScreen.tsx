@@ -184,16 +184,16 @@ export default function SplashScreen() {
       }
     } catch (_) {}
 
-    // Keyboard ESC to skip immediately
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") dismiss();
+    // Keyboard or any key to skip immediately
+    const handleKeyDown = () => {
+      dismiss();
     };
     window.addEventListener("keydown", handleKeyDown);
 
-    // Fast, comfortable duration (1.4s auto-exit)
+    // Fast, responsive splash duration (750ms auto-exit)
     const timer = setTimeout(() => {
       dismiss();
-    }, 1400);
+    }, 750);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
@@ -208,9 +208,9 @@ export default function SplashScreen() {
       {isVisible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.02 }}
-          transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center select-none"
+          exit={{ opacity: 0, scale: 0.98 }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center select-none cursor-pointer"
           style={{ background: "#040810" }}
           aria-hidden="true"
           onClick={dismiss}
@@ -290,10 +290,10 @@ export default function SplashScreen() {
 
             {/* Engineer Identity */}
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.1 }}
-              className="mb-4 text-center"
+              transition={{ duration: 0.2, delay: 0.05 }}
+              className="mb-3 text-center"
             >
               <h2 className="text-xl font-bold text-slate-100 tracking-tight">
                 Sashika Chandrasekara
@@ -303,11 +303,11 @@ export default function SplashScreen() {
               </div>
             </motion.div>
 
-            {/* Real System Readiness Indicator (Never fake 0% progress) */}
+            {/* Real System Readiness Indicator */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
+              transition={{ duration: 0.2, delay: 0.1 }}
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-blue-500/20 text-xs font-mono text-slate-300"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
