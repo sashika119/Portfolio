@@ -11,9 +11,8 @@ export default function Metrics() {
     >
       <div className="section-container">
         <div
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 p-6 lg:p-8 rounded-2xl"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 p-6 lg:p-8 rounded-2xl card-surface"
           style={{
-            background: "var(--color-bg-elevated)",
             border: "1px solid var(--color-border)",
             boxShadow: "var(--shadow-lg)",
           }}

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import CustomCursor from "@/components/CustomCursor";
+import AmbientVideoBackground from "@/components/AmbientVideoBackground";
 import { profile } from "@/data/profile";
 
 const inter = Inter({
@@ -102,7 +102,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="scroll-smooth">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className="scroll-smooth dark"
+      style={{ colorScheme: "dark", backgroundColor: "#0a0e17" }}
+    >
       <head>
         <link
           rel="alternate"
@@ -137,10 +142,11 @@ export default function RootLayout({
         className={`${inter.variable} ${manrope.variable} min-h-screen flex flex-col font-sans antialiased`}
         suppressHydrationWarning
       >
-        <ThemeProvider>
-          <CustomCursor />
+        <AmbientVideoBackground />
+        <CustomCursor />
+        <div className="relative z-10 flex-1 flex flex-col">
           {children}
-        </ThemeProvider>
+        </div>
       </body>
     </html>
   );

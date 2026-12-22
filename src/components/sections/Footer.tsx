@@ -13,9 +13,8 @@ export default function Footer() {
 
   return (
     <footer
-      className="py-12"
+      className="py-12 section-translucent"
       style={{
-        background: "var(--color-bg-secondary)",
         borderTop: "1px solid var(--color-border)",
       }}
     >

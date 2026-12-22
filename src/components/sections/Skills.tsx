@@ -29,8 +29,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="py-20 lg:py-32"
-      style={{ background: "var(--color-bg-secondary)" }}
+      className="py-20 lg:py-32 section-translucent"
     >
       <div className="section-container">
         {/* Section Header */}
@@ -61,13 +60,11 @@ export default function Skills() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
                 whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                className="interactive-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 border"
+                className="interactive-card card-surface rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 border"
                 style={{
-                  background: "var(--color-bg-card)",
                   borderColor: isInfrastructure
                     ? "var(--color-border)"
                     : "rgba(99, 102, 241, 0.2)",
-                  boxShadow: "0 4px 20px rgba(0, 0, 0, 0.05)",
                 }}
               >
                 <div>

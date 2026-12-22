@@ -8,19 +8,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
   X,
-  Moon,
-  Sun,
   Download,
   ChevronUp,
 } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
 import { navigation, profile } from "@/data/profile";
 
 export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const resolveHref = (href: string) => (isHome ? href : `/${href}`);
-  const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -211,28 +207,6 @@ export default function Navbar() {
                 <Download size={13} />
                 CV
               </a>
-
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-md transition-colors"
-                style={{
-                  color: "var(--color-text-secondary)",
-                  background: "transparent",
-                  border: "none",
-                  cursor: "pointer",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "var(--color-text-primary)";
-                  e.currentTarget.style.background = "var(--color-bg-tertiary)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "var(--color-text-secondary)";
-                  e.currentTarget.style.background = "transparent";
-                }}
-                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              >
-                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-              </button>
 
               {/* Mobile Menu Toggle */}
               <button

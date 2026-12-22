@@ -14,8 +14,7 @@ export default function Credentials() {
   return (
     <section
       id="credentials"
-      className="py-20 lg:py-32"
-      style={{ background: "var(--color-bg-secondary)" }}
+      className="py-20 lg:py-32 section-translucent"
     >
       <div className="section-container">
         {/* Section Heading */}
@@ -51,9 +50,8 @@ export default function Credentials() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: index * 0.1 }}
-                  className="p-6 rounded-2xl border transition-all duration-300"
+                  className="p-6 rounded-2xl border card-surface transition-all duration-300"
                   style={{
-                    background: "var(--color-bg-card)",
                     borderColor: "var(--color-border)",
                   }}
                 >
@@ -129,11 +127,10 @@ export default function Credentials() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: index * 0.08 }}
-                    className={`p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-4 ${
+                    className={`p-5 rounded-2xl border card-surface transition-all duration-300 flex items-center justify-between gap-4 ${
                       isCcna ? "ring-1 ring-blue-500/30" : ""
                     }`}
                     style={{
-                      background: "var(--color-bg-card)",
                       borderColor: isCcna ? "rgba(59, 130, 246, 0.4)" : "var(--color-border)",
                     }}
                   >

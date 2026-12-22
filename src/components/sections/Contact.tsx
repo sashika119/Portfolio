@@ -46,9 +46,8 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 lg:py-32 relative overflow-hidden"
+      className="py-20 lg:py-32 relative overflow-hidden section-translucent"
       style={{
-        background: "var(--color-bg-secondary)",
         borderTop: "1px solid var(--color-border)",
       }}
     >
@@ -265,9 +264,8 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="p-6 sm:p-8 rounded-2xl relative"
+            className="p-6 sm:p-8 rounded-2xl relative card-surface"
             style={{
-              background: "var(--color-bg-tertiary)",
               border: "1px solid var(--color-border)",
             }}
           >

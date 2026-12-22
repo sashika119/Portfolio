@@ -186,16 +186,12 @@ export default function Hero() {
       ref={sectionRef}
       id="home"
       className="relative flex items-center min-h-screen overflow-hidden"
-      style={{ background: "var(--color-bg-primary)" }}
     >
       {/* Background decorations */}
       <div
         className="absolute inset-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
       >
-        {/* Dot grid */}
-        <div className="absolute inset-0 hero-bg-grid" />
-
         {/* Animated gradient orbs */}
         <motion.div
           className="absolute"

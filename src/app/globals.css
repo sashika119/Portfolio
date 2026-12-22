@@ -5,7 +5,9 @@
    ============================================================================ */
 
 :root {
-  /* Colors — Dark Mode (Default) */
+  color-scheme: dark;
+
+  /* Colors — Dark Mode Only */
   --color-bg-primary: #0a0e17;
   --color-bg-secondary: #0f1420;
   --color-bg-tertiary: #151b2b;
@@ -47,38 +49,6 @@
   --radius-xl: 24px;
 
   --nav-height: 72px;
-}
-
-/* Light Mode */
-.light {
-  --color-bg-primary: #f8fafc;
-  --color-bg-secondary: #f1f5f9;
-  --color-bg-tertiary: #e2e8f0;
-  --color-bg-card: #ffffff;
-  --color-bg-card-hover: #f8fafc;
-  --color-bg-elevated: #ffffff;
-
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #64748b;
-  --color-text-muted: #94a3b8;
-
-  --color-accent: #2563eb;
-  --color-accent-light: #3b82f6;
-  --color-accent-dark: #1d4ed8;
-  --color-accent-subtle: rgba(37, 99, 235, 0.05);
-  --color-accent-border: rgba(37, 99, 235, 0.15);
-
-  --color-border: rgba(15, 23, 42, 0.08);
-  --color-border-strong: rgba(15, 23, 42, 0.15);
-  --color-divider: rgba(15, 23, 42, 0.04);
-
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.1);
-  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.12);
-  --shadow-accent: 0 4px 20px rgba(37, 99, 235, 0.1);
 }
 
 /* ============================================================================
@@ -185,10 +155,11 @@ body {
    ============================================================================ */
 
 .card {
-  background: var(--color-bg-card);
+  background: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
+  box-shadow: var(--shadow-md);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -492,4 +463,83 @@ textarea::placeholder {
 
 .back-link:hover {
   color: var(--color-accent) !important;
+}
+
+/* ============================================================================
+   FLOATING CINEMATIC VIDEO — Dark Mode Shadow & Ambient Glow System
+   ============================================================================ */
+
+.floating-video-ambient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 55% at 72% 45%,
+    rgba(59, 130, 246, 0.08) 0%,
+    rgba(37, 99, 235, 0.03) 45%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+/* Deep layered shadow + subtle electric-blue ambient glow */
+.floating-video-frame {
+  border: 1px solid rgba(96, 165, 250, 0.14);
+  background: var(--color-bg-primary);
+  box-shadow:
+    0 12px 28px -8px rgba(0, 0, 0, 0.55),
+    0 24px 54px -16px rgba(2, 6, 23, 0.65),
+    0 0 36px -6px rgba(59, 130, 246, 0.14),
+    inset 0 1px 0 rgba(148, 163, 184, 0.08);
+}
+
+@media (min-width: 768px) {
+  .floating-video-frame {
+    box-shadow:
+      0 18px 40px -10px rgba(0, 0, 0, 0.6),
+      0 34px 74px -18px rgba(2, 6, 23, 0.72),
+      0 0 56px -8px rgba(59, 130, 246, 0.17),
+      inset 0 1px 0 rgba(148, 163, 184, 0.1);
+  }
+}
+
+@media (min-width: 1280px) {
+  .floating-video-frame {
+    box-shadow:
+      0 22px 48px -12px rgba(0, 0, 0, 0.62),
+      0 44px 92px -20px rgba(2, 6, 23, 0.76),
+      0 0 72px -10px rgba(59, 130, 246, 0.19),
+      inset 0 1px 0 rgba(148, 163, 184, 0.12);
+  }
+}
+
+.floating-video-media {
+  opacity: 0.22;
+}
+
+.floating-video-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 13, 24, 0.58) 0%,
+    rgba(10, 15, 28, 0.36) 48%,
+    rgba(10, 15, 28, 0.16) 100%
+  );
+}
+
+.floating-video-vignette {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-bg-primary) 42%, transparent) 0%,
+    transparent 20%,
+    transparent 80%,
+    color-mix(in srgb, var(--color-bg-primary) 50%, transparent) 100%
+  );
+}
+
+.section-translucent {
+  background: color-mix(in srgb, var(--color-bg-secondary) 68%, transparent);
+}
+
+.card-surface {
+  background: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
+  box-shadow: 0 8px 26px -6px rgba(0, 0, 0, 0.32);
 }

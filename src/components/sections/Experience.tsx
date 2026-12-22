@@ -45,11 +45,10 @@ export default function Experience() {
                 />
 
                 <div
-                  className={`p-6 md:p-8 rounded-2xl transition-all ${
+                  className={`p-6 md:p-8 rounded-2xl card-surface transition-all ${
                     exp.current ? "border-2" : "border"
                   }`}
                   style={{
-                    background: "var(--color-bg-card)",
                     borderColor: exp.current
                       ? "var(--color-accent-border)"
                       : "var(--color-border)",
