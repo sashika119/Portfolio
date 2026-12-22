@@ -1,9 +1,14 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { LinkedinIcon, GithubIcon } from "@/components/icons";
 import { profile, navigation } from "@/data/profile";
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const resolveHref = (href: string) => (isHome ? href : `/${href}`);
   const currentYear = new Date().getFullYear();
 
   return (
@@ -33,7 +38,7 @@ export default function Footer() {
               className="text-sm mb-4"
               style={{ color: "var(--color-text-muted)" }}
             >
-              {profile.title}
+              {profile.title} &bull; {profile.alternateName} &bull; {profile.location}
             </div>
             {/* Social Links */}
             <div className="flex items-center gap-3">
@@ -88,13 +93,20 @@ export default function Footer() {
             {navigation.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={resolveHref(item.href)}
                 className="text-sm transition-colors hover:text-blue-400"
                 style={{ color: "var(--color-text-muted)" }}
               >
                 {item.label}
               </a>
             ))}
+            <Link
+              href="/llms.txt"
+              className="text-sm transition-colors hover:text-blue-400"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              llms.txt
+            </Link>
             {/* Back to top button */}
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

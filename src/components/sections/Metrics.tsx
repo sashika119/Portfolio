@@ -5,7 +5,10 @@ import { metrics } from "@/data/profile";
 
 export default function Metrics() {
   return (
-    <section className="relative z-20 py-8 lg:py-12 mb-12 lg:mb-16 px-4">
+    <section
+      aria-label="Key career metrics"
+      className="relative z-20 py-8 lg:py-12 mb-12 lg:mb-16 px-4"
+    >
       <div className="section-container">
         <div
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 p-6 lg:p-8 rounded-2xl"

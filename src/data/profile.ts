@@ -5,16 +5,22 @@
 
 export const profile = {
   name: "Sashika Chandrasekara",
+  alternateName: "Sashika Sameera",
   firstName: "Sashika",
   lastName: "Chandrasekara",
   title: "IT Infrastructure & Systems Professional",
+  professionalIdentity:
+    "IT Support, Systems Administration, Network Infrastructure and Software Engineering Professional",
   subtitle:
-    "Systems Administration | Network Infrastructure | Enterprise IT Support | Microsoft 365 | Virtualization | Software Engineering",
+    "IT Support | Systems Administration | Network Infrastructure | Virtualization | Microsoft 365 | Software Engineering",
   summary:
-    "Results-driven IT Infrastructure & Systems Professional with over 8 years of practical experience across enterprise IT support, systems administration, network infrastructure, and virtualization. Experienced in managing enterprise environments, Active Directory, Microsoft 365, VMware, Hyper-V, ERP systems, and campus-wide fiber network infrastructure.",
+    "Sashika Chandrasekara (also known professionally as Sashika Sameera) is an IT Support, Systems Administration, Network Infrastructure, and Software Engineering Professional based in Kurunegala, Sri Lanka, with over 8 years of IT-related experience. Currently serving as a System Support Assistant at the National Institute of Business Management (NIBM), he supports 250+ users across Active Directory, Microsoft 365, VMware ESXi, Hyper-V, ERP systems, and campus-wide fiber network infrastructure.",
   education:
-    "Holds a BSc (Hons) in Computer Science (Software Engineering) from the University of Wolverhampton (CINEC Campus, Malabe) with Second Class Upper Division (2:1), complemented by a Pearson BTEC Level 5 HND in Computing (Software Engineering).",
+    "Holds a BSc (Hons) in Computer Science (Software Engineering) from the University of Wolverhampton (CINEC Campus, Malabe) with Second Class Upper Division (2:1), complemented by a Pearson BTEC Level 5 HND in Computing (Software Engineering) and Cisco Certified Network Associate (CCNA) certification.",
   location: "Kurunegala, Sri Lanka",
+  city: "Kurunegala",
+  country: "Sri Lanka",
+  countryCode: "LK",
   email: "sashika.sameera@gmail.com",
   phone: "+94779533458",
   linkedin: "https://www.linkedin.com/in/sashika-sameera",
@@ -22,13 +28,16 @@ export const profile = {
   github: "https://github.com/sashika119",
   githubDisplay: "github.com/sashika119",
   liveUrl: "https://sashika-sameera.vercel.app",
+  canonicalUrl: "https://sashika-sameera.vercel.app/",
   cvPath: "/Sashika-Chandrasekara-CV.pdf",
   photoUrl: "/profile.jpg",
+  photoAlt:
+    "Sashika Chandrasekara (Sashika Sameera) — IT Support, Systems Administration, Network Infrastructure and Software Engineering Professional",
   availability: "Open to Opportunities",
   heroHeadline:
     "Building Reliable IT Infrastructure. Securing Systems. Enabling Business Continuity.",
   heroStatement:
-    "IT Infrastructure & Systems Professional with 8+ years of hands-on experience in enterprise IT support, systems administration, network infrastructure, Microsoft 365, Active Directory, virtualization, and IT operations, with software engineering as a supporting technical strength.",
+    "Sashika Chandrasekara (Sashika Sameera) is an IT Support, Systems Administration, Network Infrastructure, and Software Engineering Professional with 8+ years of hands-on experience in enterprise IT operations, Microsoft 365, Active Directory, virtualization, and campus-wide fiber networking.",
 } as const;
 
 export const metrics = [
@@ -549,6 +558,50 @@ export const workflow = [
   { step: "07", title: "Technical Documentation" },
   { step: "08", title: "Post-Incident Monitoring" },
 ];
+
+export const profileLastUpdated = "2026-12-22";
+
+export const knowsAboutTopics = [
+  "Enterprise IT Support",
+  "Systems Administration",
+  "Network Infrastructure",
+  "IT Infrastructure Management",
+  "Software Engineering",
+  "Windows Server Administration",
+  "Active Directory Domain Services",
+  "Group Policy Management (GPO)",
+  "Microsoft 365 Administration",
+  "Exchange Online",
+  "VMware ESXi & vSphere",
+  "Microsoft Hyper-V",
+  "Cisco Routing & Switching",
+  "CCNA Networking",
+  "Fiber Optic Network Infrastructure",
+  "VLAN Segmentation",
+  "TCP/IP & Subnetting",
+  "DHCP & DNS",
+  "Firewalls & VPNs",
+  "Multi-Factor Authentication (MFA)",
+  "Identity and Access Management (IAM)",
+  "Endpoint Security",
+  "Backup and Disaster Recovery",
+  "ERP System Support",
+  "IT Asset Management",
+  "Hardware Diagnostics & Troubleshooting",
+  "Wireshark Packet Analysis",
+  "Python",
+  "SQL",
+  "Microsoft SQL Server",
+  "Java",
+  "JavaScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Flutter & Dart",
+  "Firebase",
+  "C# (.NET)",
+  "UI/UX Design & Prototyping",
+] as const;
 
 export const navigation = [
   { label: "Home", href: "#home" },

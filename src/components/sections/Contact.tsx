@@ -81,9 +81,10 @@ export default function Contact() {
               className="text-base lg:text-lg mb-10 leading-relaxed"
               style={{ color: "var(--color-text-secondary)" }}
             >
-              I&apos;m open to opportunities in IT Infrastructure, Systems
-              Administration, and Network Engineering. Feel free to reach out to
-              discuss a role, a project, or a collaboration.
+              Connect with {profile.name} ({profile.alternateName}) for
+              opportunities in IT Support, Systems Administration, Network
+              Infrastructure, and Software Engineering. Feel free to reach out
+              to discuss a role, a project, or a collaboration.
             </p>
 
             <div className="space-y-6 mb-10">
@@ -235,7 +236,7 @@ export default function Contact() {
               </a>
               <a
                 href={profile.cvPath}
-                download
+                download="Sashika-Chandrasekara-CV.pdf"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all"
                 style={{
                   background: "var(--color-accent-subtle)",

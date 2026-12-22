@@ -129,24 +129,24 @@ function FloatingParticles() {
   );
 }
 
-// ---- Stagger animation variants ----
+// ---- Stagger animation variants (visible by default for SSR/crawlers) ----
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.2,
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: { opacity: 1, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" as const },
+    transition: { duration: 0.5, ease: "easeOut" as const },
   },
 };
 
@@ -275,7 +275,7 @@ export default function Hero() {
                 {profile.photoUrl ? (
                   <Image
                     src={profile.photoUrl}
-                    alt={profile.name}
+                    alt={profile.photoAlt}
                     fill
                     className="object-cover object-top"
                     sizes="76px"
@@ -359,24 +359,25 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* Headline */}
+            {/* Headline (Semantic H1 with primary identity & alternate name) */}
             <motion.h1
               variants={itemVariants}
               className="font-extrabold leading-tight mb-4"
               style={{ fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}
             >
+              <span className="block text-base sm:text-lg lg:text-xl font-bold mb-2">
+                <span className="gradient-text">{profile.name}</span>{" "}
+                <span
+                  className="text-sm sm:text-base font-medium"
+                  style={{ color: "var(--color-text-tertiary)" }}
+                >
+                  ({profile.alternateName})
+                </span>
+              </span>
               <span style={{ color: "var(--color-text-primary)" }}>
                 {profile.heroHeadline}
               </span>
             </motion.h1>
-
-            {/* Name with gradient */}
-            <motion.p
-              variants={itemVariants}
-              className="text-lg lg:text-xl font-bold mb-2"
-            >
-              <span className="gradient-text">{profile.name}</span>
-            </motion.p>
 
             {/* Typewriter Title with IT Terminal Styling */}
             <motion.div
@@ -577,7 +578,7 @@ export default function Hero() {
                 {profile.photoUrl ? (
                   <Image
                     src={profile.photoUrl}
-                    alt={profile.name}
+                    alt={profile.photoAlt}
                     fill
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     sizes="300px"

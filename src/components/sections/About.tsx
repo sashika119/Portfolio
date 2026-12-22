@@ -9,10 +9,10 @@ export default function About() {
     <section id="about" className="py-20 lg:py-32">
       <div className="section-container">
         <div className="mb-12">
-          <h2 className="section-heading">About Me</h2>
-          <h3 className="section-title">
-            IT Infrastructure &amp; Systems Professional
-          </h3>
+          <p className="section-heading">About Me</p>
+          <h2 className="section-title">
+            {profile.name} — {profile.title}
+          </h2>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
@@ -28,33 +28,63 @@ export default function About() {
                 className="text-base lg:text-lg leading-relaxed"
                 style={{ color: "var(--color-text-secondary)" }}
               >
-                With over eight years in the IT industry, I specialise in
-                enterprise IT support, infrastructure management, and systems
-                administration. I have hands-on experience managing Active
-                Directory environments, Microsoft 365 tenancies, VMware and
-                Hyper‑V virtualisation platforms, and campus-wide network
-                infrastructure.
+                <strong>{profile.name}</strong> (also known professionally as{" "}
+                <strong>{profile.alternateName}</strong>) is an IT Support,
+                Systems Administration, Network Infrastructure, and Software
+                Engineering Professional based in {profile.location}. With over
+                eight years of IT-related experience, he specializes in managing
+                Active Directory environments, Microsoft 365 tenancies, VMware
+                ESXi and Hyper-V virtualization platforms, and campus-wide fiber
+                network infrastructure.
               </p>
               <p
                 className="text-base lg:text-lg leading-relaxed"
                 style={{ color: "var(--color-text-secondary)" }}
               >
-                My day-to-day work involves providing first and second level
-                support for over 250 staff members, diagnosing and resolving
-                hardware, software, and connectivity issues, and ensuring
-                reliable IT operations across enterprise environments.
-                I approach every incident with structured troubleshooting and
-                thorough documentation.
+                His day-to-day responsibilities cover first and second level
+                enterprise IT support for more than 250 staff members, diagnosing
+                and resolving hardware, software, and connectivity incidents, and
+                maintaining reliable operations with structured troubleshooting
+                and technical documentation. Explore his{" "}
+                <a
+                  href="#experience"
+                  className="underline decoration-blue-500/40 hover:text-blue-400 transition-colors"
+                >
+                  career experience
+                </a>{" "}
+                and{" "}
+                <a
+                  href="#skills"
+                  className="underline decoration-blue-500/40 hover:text-blue-400 transition-colors"
+                >
+                  technical skills
+                </a>
+                .
               </p>
               <p
                 className="text-base lg:text-lg leading-relaxed"
                 style={{ color: "var(--color-text-secondary)" }}
               >
-                Beyond infrastructure, I hold a confirmed BSc (Hons) in Computer Science
-                (Software Engineering) from the University of Wolverhampton with Second
-                Class Upper Division (2:1), completed at CINEC Campus, Malabe. I apply software
-                engineering principles to automate operational workflows, build internal utilities,
-                and strengthen systems resilience.
+                Alongside infrastructure operations, he holds a confirmed BSc
+                (Hons) in Computer Science (Software Engineering) from the
+                University of Wolverhampton with Second Class Upper Division
+                (2:1), completed at CINEC Campus, Malabe, plus a Pearson BTEC
+                Level 5 HND in Computing (Software Engineering) and Cisco
+                Certified Network Associate (CCNA) certification. View verified{" "}
+                <a
+                  href="#credentials"
+                  className="underline decoration-blue-500/40 hover:text-blue-400 transition-colors"
+                >
+                  qualifications
+                </a>{" "}
+                and{" "}
+                <a
+                  href="#projects"
+                  className="underline decoration-blue-500/40 hover:text-blue-400 transition-colors"
+                >
+                  featured projects
+                </a>
+                .
               </p>
             </div>
 
@@ -66,20 +96,20 @@ export default function About() {
                 border: "1px solid var(--color-border)",
               }}
             >
-              <h4
+              <h3
                 className="font-semibold mb-2"
                 style={{ color: "var(--color-text-primary)" }}
               >
                 Current Role
-              </h4>
+              </h3>
               <p
                 className="text-sm leading-relaxed"
                 style={{ color: "var(--color-text-secondary)" }}
               >
                 System Support Assistant at the National Institute of Business
                 Management (NIBM), Kurunegala — managing campus IT
-                infrastructure, Active Directory, Microsoft 365, virtualisation,
-                ERP systems, and network operations for 250+ users.
+                infrastructure, Active Directory, Microsoft 365, virtualization,
+                ERP systems, and fiber network operations for 250+ users.
               </p>
             </div>
           </motion.div>
@@ -91,7 +121,7 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h4
+            <h3
               className="text-lg font-bold mb-6 pb-4"
               style={{
                 color: "var(--color-text-primary)",
@@ -99,7 +129,7 @@ export default function About() {
               }}
             >
               Professional Strengths
-            </h4>
+            </h3>
             <div className="grid gap-4">
               {strengths.map((strength, index) => (
                 <motion.div

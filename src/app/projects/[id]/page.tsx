@@ -1,8 +1,12 @@
-import { projects } from "@/data/profile";
+import type { Metadata } from "next";
+import { profile, projects } from "@/data/profile";
+import { buildProjectJsonLd, SITE_URL } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
+  ChevronRight,
   ExternalLink,
   GitBranch,
   Layers,
@@ -24,6 +28,66 @@ export async function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata(props: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await props.params;
+  const project = projects.find((p) => p.id === id);
+
+  if (!project) {
+    return {
+      title: "Project Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const projectUrl = `${SITE_URL}/projects/${project.id}`;
+  const rawDesc = `${project.subtitle}. ${project.description}`;
+  const description =
+    rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
+  const ogImageUrl = `${SITE_URL}/opengraph-image`;
+
+  return {
+    title: project.title,
+    description,
+    keywords: [
+      project.title,
+      profile.name,
+      profile.alternateName,
+      ...project.technologies,
+    ],
+    alternates: {
+      canonical: projectUrl,
+    },
+    openGraph: {
+      type: "article",
+      url: projectUrl,
+      title: `${project.title} | ${profile.name}`,
+      description,
+      siteName: `${profile.name} Portfolio`,
+      authors: [profile.name, profile.alternateName],
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${project.title} — ${profile.name} (${profile.alternateName})`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | ${profile.name}`,
+      description,
+      images: [ogImageUrl],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
+
 export default async function ProjectPage(props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
   const project = projects.find((p) => p.id === params.id);
@@ -33,12 +97,44 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
   }
 
   const isInfrastructure = project.id === "campus-network";
+  const otherProjects = projects.filter((p) => p.id !== project.id);
+  const projectJsonLd = buildProjectJsonLd(project);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
       <Navbar />
-      <main suppressHydrationWarning className="pt-24 pb-20 lg:pt-32 lg:pb-32 min-h-screen">
+      <main id="main-content" suppressHydrationWarning className="pt-24 pb-20 lg:pt-32 lg:pb-32 min-h-screen">
         <div className="section-container">
+          {/* Semantic Breadcrumb Navigation */}
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm"
+            style={{ color: "var(--color-text-tertiary)" }}
+          >
+            <Link href="/" className="hover:text-blue-400 transition-colors">
+              Home
+            </Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <Link
+              href="/#projects"
+              className="hover:text-blue-400 transition-colors"
+            >
+              Projects
+            </Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span
+              aria-current="page"
+              className="font-medium"
+              style={{ color: "var(--color-text-primary)" }}
+            >
+              {project.title}
+            </span>
+          </nav>
+
           {/* Back button */}
           <Link
             href="/#projects"
@@ -70,12 +166,12 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
               {project.title}
             </h1>
 
-            <h2
+            <p
               className="text-lg lg:text-xl font-medium mb-6"
               style={{ color: "var(--color-accent-light)" }}
             >
               {project.subtitle}
-            </h2>
+            </p>
 
             <p
               className="text-base lg:text-lg leading-relaxed max-w-3xl"
@@ -92,7 +188,7 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
               {/* Requirements & Problem */}
               {project.problem && (
                 <section>
-                  <h3
+                  <h2
                     className="text-xl font-bold mb-4 flex items-center gap-3"
                     style={{ color: "var(--color-text-primary)" }}
                   >
@@ -107,7 +203,7 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
                       01
                     </span>
                     Business &amp; Technical Requirements
-                  </h3>
+                  </h2>
                   <div
                     className="p-6 rounded-2xl"
                     style={{
@@ -128,7 +224,7 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
               {/* Solution Design & Engineering */}
               {project.solution && (
                 <section>
-                  <h3
+                  <h2
                     className="text-xl font-bold mb-4 flex items-center gap-3"
                     style={{ color: "var(--color-text-primary)" }}
                   >
@@ -143,7 +239,7 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
                       02
                     </span>
                     Implementation &amp; Solution Architecture
-                  </h3>
+                  </h2>
                   <div
                     className="p-6 rounded-2xl"
                     style={{
@@ -177,13 +273,13 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
               {/* Role & Specific Responsibilities (Item 5) */}
               {project.roleAndResponsibilities && (
                 <section>
-                  <h3
+                  <h2
                     className="text-xl font-bold mb-4 flex items-center gap-2.5"
                     style={{ color: "var(--color-text-primary)" }}
                   >
                     <Server size={20} className="text-blue-500" />
                     <span>My Role &amp; Technical Responsibilities</span>
-                  </h3>
+                  </h2>
                   <div
                     className="p-6 rounded-2xl space-y-3"
                     style={{
@@ -206,13 +302,13 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
               {/* Challenges & Troubleshooting (Item 5) */}
               {project.challengesAndTroubleshooting && (
                 <section>
-                  <h3
+                  <h2
                     className="text-xl font-bold mb-4 flex items-center gap-2.5"
                     style={{ color: "var(--color-text-primary)" }}
                   >
                     <AlertTriangle size={20} className="text-amber-400" />
                     <span>Challenges Encountered &amp; Troubleshooting</span>
-                  </h3>
+                  </h2>
                   <div
                     className="p-6 rounded-2xl space-y-3"
                     style={{
@@ -235,13 +331,13 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
               {/* Key Features & Capabilities */}
               {project.features && (
                 <section>
-                  <h3
+                  <h2
                     className="text-xl font-bold mb-4 flex items-center gap-2.5"
                     style={{ color: "var(--color-text-primary)" }}
                   >
                     <Layers size={20} className="text-blue-500" />
                     <span>Verified Project Features</span>
-                  </h3>
+                  </h2>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {project.features.map((feature, i) => (
                       <div
@@ -271,13 +367,13 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
               {/* Lessons Learned (Item 5) */}
               {project.lessonsLearned && (
                 <section>
-                  <h3
+                  <h2
                     className="text-xl font-bold mb-4 flex items-center gap-2.5"
                     style={{ color: "var(--color-text-primary)" }}
                   >
                     <Lightbulb size={20} className="text-indigo-400" />
                     <span>Lessons Learned &amp; Operational Takeaways</span>
-                  </h3>
+                  </h2>
                   <div
                     className="p-6 rounded-2xl space-y-2.5"
                     style={{
@@ -296,10 +392,57 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
                   </div>
                 </section>
               )}
+
+              {/* Related Projects */}
+              <section
+                className="pt-8 border-t"
+                style={{ borderColor: "var(--color-border)" }}
+              >
+                <h2
+                  className="text-lg font-bold mb-4"
+                  style={{ color: "var(--color-text-primary)" }}
+                >
+                  Other Projects &amp; Case Studies
+                </h2>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {otherProjects.map((other) => (
+                    <Link
+                      key={other.id}
+                      href={`/projects/${other.id}`}
+                      className="flex items-center justify-between gap-3 p-4 rounded-xl border transition-colors hover:border-blue-500/40"
+                      style={{
+                        background: "var(--color-bg-card)",
+                        borderColor: "var(--color-border)",
+                      }}
+                    >
+                      <div className="min-w-0">
+                        <div
+                          className="text-sm font-semibold truncate"
+                          style={{ color: "var(--color-text-primary)" }}
+                        >
+                          {other.title}
+                        </div>
+                        <div
+                          className="text-xs truncate"
+                          style={{ color: "var(--color-text-tertiary)" }}
+                        >
+                          {other.subtitle}
+                        </div>
+                      </div>
+                      <ArrowRight
+                        size={15}
+                        className="shrink-0"
+                        style={{ color: "var(--color-accent)" }}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              </section>
             </div>
 
             {/* Sidebar Column */}
-            <div className="space-y-6">
+            <aside className="space-y-6">
               {/* Technology Stack Card */}
               <div
                 className="p-6 rounded-2xl border"
@@ -308,13 +451,13 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
                   borderColor: "var(--color-border)",
                 }}
               >
-                <h4
+                <h3
                   className="font-bold text-sm uppercase tracking-wider mb-4 flex items-center gap-2"
                   style={{ color: "var(--color-text-primary)" }}
                 >
                   <Code2 size={18} style={{ color: "var(--color-accent)" }} />
                   Technologies &amp; Equipment
-                </h4>
+                </h3>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
@@ -340,13 +483,13 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
                   borderColor: "var(--color-border)",
                 }}
               >
-                <h4
+                <h3
                   className="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2"
                   style={{ color: "var(--color-text-primary)" }}
                 >
                   <Cpu size={18} style={{ color: "var(--color-accent)" }} />
                   Project Classification
-                </h4>
+                </h3>
                 <div className="text-xs space-y-2 text-slate-400">
                   <div className="flex justify-between py-1 border-b border-slate-800">
                     <span className="text-slate-500">Domain:</span>
@@ -360,11 +503,45 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
                       {isInfrastructure ? "Enterprise Production" : "Academic / Practical"}
                     </span>
                   </div>
+                  <div className="flex justify-between py-1 border-b border-slate-800">
+                    <span className="text-slate-500">Author:</span>
+                    <Link href="/" className="font-semibold text-blue-400 hover:underline">
+                      {profile.name}
+                    </Link>
+                  </div>
                   <div className="flex justify-between py-1">
                     <span className="text-slate-500">Status:</span>
                     <span className="font-semibold text-emerald-400">Verified &amp; Operational</span>
                   </div>
                 </div>
+              </div>
+
+              {/* Quick Navigation */}
+              <div
+                className="p-6 rounded-2xl border flex flex-col gap-2.5"
+                style={{
+                  background: "var(--color-bg-card)",
+                  borderColor: "var(--color-border)",
+                }}
+              >
+                <h3
+                  className="font-bold text-sm uppercase tracking-wider mb-1"
+                  style={{ color: "var(--color-text-primary)" }}
+                >
+                  Explore More
+                </h3>
+                <Link href="/#experience" className="text-sm text-blue-400 hover:underline">
+                  Professional Experience
+                </Link>
+                <Link href="/#skills" className="text-sm text-blue-400 hover:underline">
+                  Technical Skills
+                </Link>
+                <Link href="/#credentials" className="text-sm text-blue-400 hover:underline">
+                  Education &amp; Certifications
+                </Link>
+                <Link href="/#contact" className="text-sm text-blue-400 hover:underline">
+                  Contact {profile.firstName}
+                </Link>
               </div>
 
               {/* Links if available */}
@@ -400,7 +577,7 @@ export default async function ProjectPage(props: { params: Promise<{ id: string 
                   )}
                 </div>
               )}
-            </div>
+            </aside>
           </div>
         </div>
       </main>

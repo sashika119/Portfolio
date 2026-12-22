@@ -9,8 +9,8 @@ export default function Experience() {
     <section id="experience" className="py-20 lg:py-32 relative">
       <div className="section-container">
         <div className="mb-16 max-w-3xl">
-          <h2 className="section-heading">Career Timeline</h2>
-          <h3 className="section-title">Professional Experience</h3>
+          <p className="section-heading">Career Timeline</p>
+          <h2 className="section-title">Professional Experience</h2>
           <p className="section-description">
             Over 8 years of progression across IT support, systems
             administration, and infrastructure management roles.
@@ -57,12 +57,12 @@ export default function Experience() {
                 >
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
                     <div>
-                      <h4
+                      <h3
                         className="text-xl md:text-2xl font-bold mb-2"
                         style={{ color: "var(--color-text-primary)" }}
                       >
                         {exp.role}
-                      </h4>
+                      </h3>
                       <div
                         className="flex items-center gap-2 text-sm md:text-base font-medium"
                         style={{ color: "var(--color-text-secondary)" }}
@@ -109,12 +109,12 @@ export default function Experience() {
                       className="mt-6 pt-5 border-t"
                       style={{ borderColor: "var(--color-border)" }}
                     >
-                      <h5
+                      <h4
                         className="text-xs font-bold uppercase tracking-wider mb-3"
                         style={{ color: "var(--color-text-tertiary)" }}
                       >
                         Technical Environment
-                      </h5>
+                      </h4>
                       <div className="flex flex-wrap gap-2">
                         {exp.infrastructureHighlights.map((tech, tIndex) => (
                           <span key={tIndex} className="skill-tag">

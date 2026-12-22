@@ -143,12 +143,12 @@ export default function Credentials() {
                         <Icon size={20} />
                       </div>
                       <div>
-                        <div
+                        <h4
                           className="font-bold text-sm sm:text-base"
                           style={{ color: "var(--color-text-primary)" }}
                         >
                           {cert.title}
-                        </div>
+                        </h4>
                         <div
                           className="text-xs mt-0.5"
                           style={{ color: "var(--color-text-muted)" }}

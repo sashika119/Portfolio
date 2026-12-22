@@ -260,10 +260,11 @@ export default function Projects() {
 
                       <Link
                         href={`/projects/${project.id}`}
+                        aria-label={`View details for ${project.title}`}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-600 hover:text-white transition-all duration-200"
                       >
                         <span>Details</span>
-                        <ArrowRight size={13} />
+                        <ArrowRight size={13} aria-hidden="true" />
                       </Link>
                     </div>
 

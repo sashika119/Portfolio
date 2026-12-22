@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -15,6 +17,9 @@ import { useTheme } from "@/components/ThemeProvider";
 import { navigation, profile } from "@/data/profile";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const resolveHref = (href: string) => (isHome ? href : `/${href}`);
   const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -88,8 +93,8 @@ export default function Navbar() {
         <div className="section-container">
           <div className="flex items-center justify-between" style={{ height: "var(--nav-height)" }}>
             {/* Logo */}
-            <a
-              href="#home"
+            <Link
+              href={resolveHref("#home")}
               className="flex items-center gap-2 text-decoration-none group"
               aria-label="Go to homepage"
             >
@@ -103,7 +108,7 @@ export default function Navbar() {
                 {profile.photoUrl ? (
                   <Image
                     src={profile.photoUrl}
-                    alt={profile.name}
+                    alt={profile.photoAlt}
                     fill
                     className="object-cover object-top"
                     sizes="36px"
@@ -139,14 +144,14 @@ export default function Navbar() {
                   IT Infrastructure Professional
                 </div>
               </div>
-            </a>
+            </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
               {navigation.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={resolveHref(item.href)}
                   className="relative px-3 py-2 rounded-md text-sm font-medium transition-colors"
                   style={{
                     color:
@@ -274,7 +279,7 @@ export default function Navbar() {
                   <div className="relative w-10 h-11 rounded-lg overflow-hidden shrink-0 border border-[var(--color-border)]">
                     <Image
                       src={profile.photoUrl}
-                      alt={profile.name}
+                      alt={profile.photoAlt}
                       fill
                       className="object-cover object-top"
                       sizes="40px"
@@ -293,7 +298,7 @@ export default function Navbar() {
                 {navigation.map((item) => (
                   <a
                     key={item.href}
-                    href={item.href}
+                    href={resolveHref(item.href)}
                     onClick={() => setIsMobileOpen(false)}
                     className="px-4 py-2.5 rounded-md text-sm font-medium transition-colors"
                     style={{
