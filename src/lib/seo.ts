@@ -27,8 +27,8 @@ export function buildPersonSchema() {
     image: {
       "@type": "ImageObject",
       url: `${SITE_URL}${profile.photoUrl}`,
-      width: 767,
-      height: 1024,
+      width: 960,
+      height: 1440,
       caption: profile.photoAlt,
     },
     jobTitle: [
