@@ -11,20 +11,45 @@ export default function AmbientVideoBackground() {
     if (!video) return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncPlayback = () => {
+    let cancelled = false;
+
+    const syncPlayback = async () => {
       if (motionQuery.matches) {
         video.pause();
-      } else {
-        video.play().catch(() => {
-          // Autoplay may be blocked by browser power-saving policies; fallback grid remains visible.
-        });
+        return;
+      }
+
+      // Keep the background silent and inline, which is required for reliable
+      // autoplay on most mobile browsers.
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+
+      try {
+        await video.play();
+        if (!cancelled) setVideoFailed(false);
+      } catch {
+        // Some mobile browsers delay autoplay until the page is visible or
+        // the browser allows media playback. The poster/grid remain in place.
       }
     };
 
-    syncPlayback();
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void syncPlayback();
+      } else {
+        video.pause();
+      }
+    };
+
+    void syncPlayback();
     motionQuery.addEventListener("change", syncPlayback);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
+      cancelled = true;
       motionQuery.removeEventListener("change", syncPlayback);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
@@ -33,12 +58,9 @@ export default function AmbientVideoBackground() {
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
       aria-hidden="true"
     >
-      {/* Subtle ambient depth backdrop behind the floating video frame */}
       <div className="floating-video-ambient" />
 
-      {/* Responsive floating cinematic video container */}
       <div className="floating-video-frame absolute inset-2.5 sm:inset-4 md:inset-6 lg:inset-8 xl:inset-10 rounded-2xl sm:rounded-3xl overflow-hidden">
-        {/* Fallback dot grid when video is unavailable or loading */}
         <div className="absolute inset-0 hero-bg-grid" />
 
         {!videoFailed && (
@@ -48,7 +70,9 @@ export default function AmbientVideoBackground() {
             muted
             loop
             playsInline
+            webkit-playsinline="true"
             preload="metadata"
+            poster="/profile.jpg"
             onError={() => setVideoFailed(true)}
             className="floating-video-media absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-[65%_center] lg:object-center"
           >
@@ -56,7 +80,6 @@ export default function AmbientVideoBackground() {
           </video>
         )}
 
-        {/* Directional readability scrim + soft edge vignette */}
         <div className="floating-video-scrim absolute inset-0" />
         <div className="floating-video-vignette absolute inset-0" />
       </div>
