@@ -11,7 +11,6 @@ export default function AmbientVideoBackground() {
     if (!video) return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let cancelled = false;
 
     const syncPlayback = async () => {
       if (motionQuery.matches) {
@@ -25,14 +24,9 @@ export default function AmbientVideoBackground() {
 
       try {
         await video.play();
-        if (!cancelled) setVideoFailed(false);
       } catch {
-        // Autoplay can be delayed by mobile browser power-saving policies.
+        // Mobile browsers may delay autoplay; the dark background remains visible.
       }
-    };
-
-    const handleUserInteraction = () => {
-      void syncPlayback();
     };
 
     const handleVisibilityChange = () => {
@@ -46,15 +40,12 @@ export default function AmbientVideoBackground() {
     void syncPlayback();
     motionQuery.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("pointerdown", handleUserInteraction, {
-      passive: true,
-    });
+    window.addEventListener("pointerdown", syncPlayback, { passive: true });
 
     return () => {
-      cancelled = true;
       motionQuery.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("pointerdown", handleUserInteraction);
+      window.removeEventListener("pointerdown", syncPlayback);
     };
   }, []);
 
@@ -69,32 +60,18 @@ export default function AmbientVideoBackground() {
         <div className="absolute inset-0 hero-bg-grid" />
 
         {!videoFailed && (
-          <>
-            {/* Mobile-only blurred layer fills the portrait screen behind the full video. */}
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              className="floating-video-backdrop absolute inset-0 w-full h-full"
-            >
-              <source src="/videos/it-support-hero.mp4" type="video/mp4" />
-            </video>
-
-            <video
-              ref={videoRef}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              onError={() => setVideoFailed(true)}
-              className="floating-video-media absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-[65%_center] lg:object-center"
-            >
-              <source src="/videos/it-support-hero.mp4" type="video/mp4" />
-            </video>
-          </>
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onError={() => setVideoFailed(true)}
+            className="floating-video-media absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-[65%_center] lg:object-center"
+          >
+            <source src="/videos/it-support-hero.mp4" type="video/mp4" />
+          </video>
         )}
 
         <div className="floating-video-scrim absolute inset-0" />
