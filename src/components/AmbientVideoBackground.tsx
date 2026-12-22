@@ -34,6 +34,10 @@ export default function AmbientVideoBackground() {
       }
     };
 
+    const handleUserInteraction = () => {
+      void syncPlayback();
+    };
+
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
         void syncPlayback();
@@ -45,11 +49,13 @@ export default function AmbientVideoBackground() {
     void syncPlayback();
     motionQuery.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pointerdown", handleUserInteraction, { passive: true });
 
     return () => {
       cancelled = true;
       motionQuery.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pointerdown", handleUserInteraction);
     };
   }, []);
 
