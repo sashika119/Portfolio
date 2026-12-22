@@ -30,7 +30,7 @@ export const profile = {
   liveUrl: "https://sashika-sameera.vercel.app",
   canonicalUrl: "https://sashika-sameera.vercel.app/",
   cvPath: "/Sashika-Chandrasekara-CV.pdf",
-  photoUrl: "/profile.jpg",
+  photoUrl: "/sashika-chandrasekara.jpg",
   photoAlt:
     "Sashika Chandrasekara (Sashika Sameera) — IT Support, Systems Administration, Network Infrastructure and Software Engineering Professional",
   availability: "Open to Opportunities",
