@@ -543,3 +543,19 @@ textarea::placeholder {
   background: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
   box-shadow: 0 8px 26px -6px rgba(0, 0, 0, 0.32);
 }
+
+
+/* Mobile: preserve the complete landscape video frame without cropping. */
+@media (max-width: 767px) {
+  .floating-video-frame {
+    background:
+      radial-gradient(ellipse at center, rgba(20, 35, 58, 0.9) 0%, rgba(5, 10, 20, 0.98) 72%),
+      var(--color-bg-primary);
+  }
+
+  .floating-video-media {
+    object-fit: contain !important;
+    object-position: center center !important;
+    opacity: 0.34;
+  }
+}
