@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/about-sashika-sameera",
+        destination: "/about-sashika-chandrasekara",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

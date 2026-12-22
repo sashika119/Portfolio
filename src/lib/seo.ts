@@ -177,7 +177,7 @@ export function buildHomeJsonLd() {
 }
 
 export function buildAboutProfileJsonLd() {
-  const pageUrl = `${SITE_URL}/about-sashika-sameera`;
+  const pageUrl = `${SITE_URL}/about-sashika-chandrasekara`;
 
   return {
     "@context": "https://schema.org",
@@ -188,7 +188,7 @@ export function buildAboutProfileJsonLd() {
         "@type": "ProfilePage",
         "@id": `${pageUrl}#profilepage`,
         url: pageUrl,
-        name: `About ${profile.name} (${profile.alternateName}) | Official Professional Profile`,
+        name: `${profile.name} (${profile.alternateName}) | Official Professional Profile`,
         description: profile.summary,
         inLanguage: "en",
         isPartOf: {
@@ -214,7 +214,7 @@ export function buildAboutProfileJsonLd() {
           {
             "@type": "ListItem",
             position: 2,
-            name: `About ${profile.alternateName}`,
+            name: `About ${profile.name}`,
             item: pageUrl,
           },
         ],

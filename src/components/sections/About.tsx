@@ -113,10 +113,10 @@ export default function About() {
                 ERP systems, and fiber network operations for 250+ users.
               </p>
               <Link
-                href="/about-sashika-sameera"
+                href="/about-sashika-chandrasekara"
                 className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors"
               >
-                <span>View full profile for {profile.alternateName}</span>
+                <span>View official profile — {profile.name} ({profile.alternateName})</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>

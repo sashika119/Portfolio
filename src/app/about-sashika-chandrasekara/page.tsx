@@ -29,35 +29,29 @@ import {
   projects,
   technicalCategories,
 } from "@/data/profile";
-import { buildAboutProfileJsonLd, SITE_URL } from "@/lib/seo";
+import { buildAboutProfileJsonLd, PERSON_ID, SITE_URL } from "@/lib/seo";
 
-const PAGE_URL = `${SITE_URL}/about-sashika-sameera`;
+const PAGE_URL = `${SITE_URL}/about-sashika-chandrasekara`;
 
 export const metadata: Metadata = {
   title: {
     absolute:
-      "About Sashika Sameera (Sashika Chandrasekara) | Official Professional Profile",
+      "Sashika Chandrasekara (Sashika Sameera) | Official Professional Profile",
   },
   description:
-    "Verified professional profile of Sashika Chandrasekara, also known as Sashika Sameera. 8+ years in IT Support, Systems Administration, Network Infrastructure, CCNA, BSc (Hons) Computer Science (2:1), HND, experience and projects.",
+    "Official professional profile of Sashika Chandrasekara (also known as Sashika Sameera) — IT Support, Systems Administration, Network Infrastructure and Enterprise IT Operations professional in Kurunegala, Sri Lanka. NIBM, CCNA, BSc (Hons) Computer Science (2:1), HND, skills & projects.",
   keywords: [
-    "Sashika Sameera",
     "Sashika Chandrasekara",
-    "Sashika Sameera Sri Lanka",
+    "Sashika Sameera",
     "Sashika Chandrasekara Sri Lanka",
-    "Sashika Sameera Portfolio",
-    "Sashika Chandrasekara Portfolio",
-    "Sashika Sameera LinkedIn",
-    "Sashika Sameera IT Support Engineer",
-    "Sashika Sameera System Support Engineer",
-    "Sashika Sameera System Administrator",
-    "Sashika Sameera Network Engineer",
-    "Sashika Sameera IT Infrastructure Engineer",
-    "Sashika Sameera Software Engineer",
-    "Sashika Chandrasekara IT Professional",
-    "Sashika Sameera CCNA",
-    "Sashika Sameera Microsoft 365",
+    "Sashika Sameera NIBM",
+    "Sashika Sameera IT Infrastructure",
+    "Sashika Chandrasekara IT Support",
     "Sashika Sameera Education",
+    "Sashika Sameera University of Wolverhampton",
+    "Sashika Sameera CCNA",
+    "Sashika Sameera Portfolio",
+    "Sashika Chandrasekara LinkedIn",
     "Sashika Sameera Projects",
   ],
   alternates: {
@@ -69,9 +63,9 @@ export const metadata: Metadata = {
     firstName: profile.firstName,
     lastName: profile.lastName,
     title:
-      "About Sashika Sameera (Sashika Chandrasekara) | Official Professional Profile",
+      "Sashika Chandrasekara (Sashika Sameera) | Official Professional Profile",
     description:
-      "Complete verified profile of Sashika Chandrasekara (Sashika Sameera) — NIBM System Support Assistant, CCNA certified, BSc (Hons) Computer Science (2:1), Pearson BTEC HND, skills, career history, and projects.",
+      "Verified professional profile of Sashika Chandrasekara (Sashika Sameera) — System Support Assistant at NIBM, 8+ years IT experience, CCNA, BSc (Hons) Computer Science (2:1), HND, and projects.",
     siteName: `${profile.name} Portfolio`,
     images: [
       {
@@ -85,9 +79,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title:
-      "About Sashika Sameera (Sashika Chandrasekara) | Professional Profile",
+      "Sashika Chandrasekara (Sashika Sameera) | Official Professional Profile",
     description:
-      "8+ years in IT Support, Systems Administration, Network Infrastructure, CCNA certification, BSc (Hons) Computer Science (2:1) & projects.",
+      "Official professional profile — IT Support, Systems Administration, Network Infrastructure, NIBM, CCNA, BSc (Hons) 2:1 & projects.",
     images: [`${SITE_URL}/opengraph-image`],
   },
   robots: {
@@ -96,9 +90,33 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutSashikaSameeraPage() {
+export default function AboutSashikaChandrasekaraPage() {
   const jsonLd = buildAboutProfileJsonLd();
   const currentRole = experience.find((item) => item.current);
+
+  const identityFacts = [
+    { label: "Full Name", value: profile.name },
+    { label: "Alternative Name", value: profile.alternateName },
+    { label: "Location", value: profile.location },
+    {
+      label: "Current Organization",
+      value: "National Institute of Business Management (NIBM)",
+    },
+    { label: "Current Position", value: "System Support Assistant (November 2023 – Present)" },
+    { label: "Experience", value: "8+ years in IT Support, Systems Administration & Network Infrastructure" },
+    {
+      label: "University Degree",
+      value: "BSc (Hons) Computer Science — University of Wolverhampton (2:1, 2025–2026)",
+    },
+    {
+      label: "Higher National Diploma",
+      value: "Pearson BTEC Level 5 HND in Computing (Software Engineering), ESOFT Metro Campus (2023–2025)",
+    },
+    { label: "Certification", value: "Cisco Certified Network Associate (CCNA)" },
+    { label: "Official Website", value: `${SITE_URL}/`, href: `${SITE_URL}/` },
+    { label: "Verified LinkedIn", value: profile.linkedin, href: profile.linkedin },
+    { label: "Verified GitHub", value: profile.github, href: profile.github },
+  ];
 
   return (
     <>
@@ -128,7 +146,7 @@ export default function AboutSashikaSameeraPage() {
               className="font-medium"
               style={{ color: "var(--color-text-primary)" }}
             >
-              About {profile.alternateName}
+              About {profile.name}
             </span>
           </nav>
 
@@ -143,7 +161,8 @@ export default function AboutSashikaSameeraPage() {
 
           {/* Identity Header */}
           <header
-            className="rounded-3xl p-6 sm:p-10 mb-12 border"
+            id="identity"
+            className="rounded-3xl p-6 sm:p-10 mb-10 border"
             style={{
               background: "var(--color-bg-card)",
               borderColor: "var(--color-border)",
@@ -177,51 +196,46 @@ export default function AboutSashikaSameeraPage() {
                   className="text-base sm:text-lg font-semibold mb-3"
                   style={{ color: "var(--color-accent-light)" }}
                 >
-                  Also known as {profile.alternateName} &bull;{" "}
-                  {profile.title}
+                  Also known as {profile.alternateName} &bull; {profile.title}
                 </p>
                 <p
                   className="text-sm sm:text-base leading-relaxed mb-5"
                   style={{ color: "var(--color-text-secondary)" }}
                 >
-                  {profile.summary}
+                  IT Professional with over 8 years of hands-on experience in IT
+                  Support, Systems Administration, Network Infrastructure, and
+                  Enterprise IT Operations. Based in {profile.location},
+                  currently serving as a System Support Assistant at the
+                  National Institute of Business Management (NIBM).
                 </p>
 
-                <div className="flex flex-wrap gap-3 text-xs sm:text-sm">
-                  <span
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg"
-                    style={{
-                      background: "var(--color-bg-tertiary)",
-                      color: "var(--color-text-secondary)",
-                      border: "1px solid var(--color-border)",
-                    }}
-                  >
-                    <MapPin size={14} style={{ color: "var(--color-accent)" }} />
-                    {profile.location}
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg"
-                    style={{
-                      background: "var(--color-bg-tertiary)",
-                      color: "var(--color-text-secondary)",
-                      border: "1px solid var(--color-border)",
-                    }}
-                  >
-                    <Briefcase size={14} style={{ color: "var(--color-accent)" }} />
-                    8+ Years IT Experience
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg"
-                    style={{
-                      background: "var(--color-bg-tertiary)",
-                      color: "var(--color-text-secondary)",
-                      border: "1px solid var(--color-border)",
-                    }}
-                  >
-                    <Award size={14} style={{ color: "var(--color-accent)" }} />
-                    CCNA Certified
-                  </span>
-                </div>
+                {/* Jump Navigation */}
+                <nav
+                  aria-label="Profile sections"
+                  className="flex flex-wrap gap-2 text-xs font-medium"
+                >
+                  {[
+                    { label: "Verified Facts", href: "#verified-facts" },
+                    { label: "Experience", href: "#experience" },
+                    { label: "Education", href: "#education" },
+                    { label: "CCNA & Certifications", href: "#certifications" },
+                    { label: "Technical Skills", href: "#skills" },
+                    { label: "Projects", href: "#projects" },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="px-2.5 py-1 rounded-md border transition-colors hover:border-blue-500/40 hover:text-blue-400"
+                      style={{
+                        background: "var(--color-bg-tertiary)",
+                        borderColor: "var(--color-border)",
+                        color: "var(--color-text-secondary)",
+                      }}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
               </div>
             </div>
 
@@ -237,7 +251,7 @@ export default function AboutSashikaSameeraPage() {
                 className="btn-primary text-xs sm:text-sm"
               >
                 <LinkedinIcon size={16} />
-                LinkedIn Profile
+                Verified LinkedIn Profile
                 <ExternalLink size={13} aria-hidden="true" />
               </a>
               <a
@@ -247,7 +261,7 @@ export default function AboutSashikaSameeraPage() {
                 className="btn-secondary text-xs sm:text-sm"
               >
                 <GithubIcon size={16} />
-                GitHub Profile
+                Verified GitHub ({profile.githubDisplay})
               </a>
               <a
                 href={profile.cvPath}
@@ -264,65 +278,84 @@ export default function AboutSashikaSameeraPage() {
             </div>
           </header>
 
-          {/* Identity Clarification */}
-          <section className="mb-12">
+          {/* Verified Identity & Disambiguation Table */}
+          <section id="verified-facts" className="mb-12">
             <h2
               className="text-2xl font-bold mb-4"
               style={{ color: "var(--color-text-primary)" }}
             >
-              Verified Identity &amp; Career Focus
+              Verified Identity &amp; Entity Clarification
             </h2>
             <div
-              className="p-6 rounded-2xl border space-y-4 text-sm sm:text-base leading-relaxed"
+              className="p-6 rounded-2xl border space-y-5"
               style={{
                 background: "var(--color-bg-card)",
                 borderColor: "var(--color-border)",
-                color: "var(--color-text-secondary)",
               }}
             >
-              <p>
-                <strong>{profile.name}</strong> and{" "}
-                <strong>{profile.alternateName}</strong> refer to the same IT
-                professional based in {profile.location}. This page serves as a
-                consolidated, factual reference for his official portfolio (
-                <a
-                  href={`${SITE_URL}/`}
-                  className="text-blue-400 hover:underline"
-                >
-                  sashika-sameera.vercel.app
-                </a>
-                ) and verified LinkedIn profile (
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:underline"
-                >
-                  linkedin.com/in/sashika-sameera
-                </a>
-                ).
+              <p
+                className="text-sm sm:text-base leading-relaxed"
+                style={{ color: "var(--color-text-secondary)" }}
+              >
+                <strong>{profile.name}</strong> (primary professional name) and{" "}
+                <strong>{profile.alternateName}</strong> (alternative name)
+                refer to the <strong>same individual</strong> — an IT Support,
+                Systems Administration, Network Infrastructure, and Software
+                Engineering Professional based in {profile.location}. Only the
+                official portfolio, LinkedIn profile, and GitHub profile listed
+                below belong to this professional identity (canonical entity ID:{" "}
+                <code className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-blue-300">
+                  {PERSON_ID}
+                </code>
+                ). Unrelated accounts sharing similar names are not associated
+                with {profile.name}.
               </p>
-              <p>
-                His career spans enterprise IT support, systems administration,
-                network infrastructure, enterprise IT operations, technical
-                troubleshooting, and IT service operations, supported by a
-                software engineering academic background.
-              </p>
+
+              <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-3 pt-4 border-t border-slate-800 text-sm">
+                {identityFacts.map((fact) => (
+                  <div key={fact.label} className="min-w-0">
+                    <dt
+                      className="text-xs font-semibold uppercase tracking-wider mb-0.5"
+                      style={{ color: "var(--color-text-tertiary)" }}
+                    >
+                      {fact.label}
+                    </dt>
+                    <dd
+                      className="break-words"
+                      style={{ color: "var(--color-text-primary)" }}
+                    >
+                      {fact.href ? (
+                        <a
+                          href={fact.href}
+                          target={fact.href.startsWith(SITE_URL) ? undefined : "_blank"}
+                          rel={fact.href.startsWith(SITE_URL) ? undefined : "noopener noreferrer"}
+                          className="text-blue-400 hover:underline"
+                        >
+                          {fact.value}
+                        </a>
+                      ) : (
+                        fact.value
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </section>
 
-          {/* Current Role */}
-          {currentRole && (
-            <section className="mb-12">
-              <h2
-                className="text-2xl font-bold mb-4 flex items-center gap-2.5"
-                style={{ color: "var(--color-text-primary)" }}
-              >
-                <Building2 size={22} style={{ color: "var(--color-accent)" }} />
-                Current Employment
-              </h2>
-              <div
-                className="p-6 rounded-2xl border-2"
+          {/* Employment History */}
+          <section id="experience" className="mb-12">
+            <h2
+              className="text-2xl font-bold mb-4 flex items-center gap-2.5"
+              style={{ color: "var(--color-text-primary)" }}
+            >
+              <Briefcase size={22} style={{ color: "var(--color-accent)" }} />
+              Work Experience
+            </h2>
+
+            {currentRole && (
+              <article
+                className="p-6 rounded-2xl border-2 mb-5"
                 style={{
                   background: "var(--color-bg-card)",
                   borderColor: "var(--color-accent-border)",
@@ -330,6 +363,12 @@ export default function AboutSashikaSameeraPage() {
               >
                 <div className="flex flex-wrap justify-between gap-2 mb-3">
                   <div>
+                    <p
+                      className="text-xs font-semibold uppercase tracking-wider mb-1"
+                      style={{ color: "var(--color-accent-light)" }}
+                    >
+                      Current Role
+                    </p>
                     <h3
                       className="text-xl font-bold"
                       style={{ color: "var(--color-text-primary)" }}
@@ -337,9 +376,10 @@ export default function AboutSashikaSameeraPage() {
                       {currentRole.role}
                     </h3>
                     <p
-                      className="text-sm font-medium"
-                      style={{ color: "var(--color-accent-light)" }}
+                      className="text-sm font-medium flex items-center gap-1.5 mt-0.5"
+                      style={{ color: "var(--color-text-secondary)" }}
                     >
+                      <Building2 size={14} aria-hidden="true" />
                       {currentRole.company} &bull; {profile.location}
                     </p>
                   </div>
@@ -355,26 +395,16 @@ export default function AboutSashikaSameeraPage() {
                   </span>
                 </div>
                 <ul
-                  className="list-disc pl-5 space-y-2 text-sm sm:text-base"
+                  className="list-disc pl-5 space-y-1.5 text-sm sm:text-base"
                   style={{ color: "var(--color-text-secondary)" }}
                 >
                   {currentRole.highlights.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </div>
-            </section>
-          )}
+              </article>
+            )}
 
-          {/* Previous Employment */}
-          <section className="mb-12">
-            <h2
-              className="text-2xl font-bold mb-4 flex items-center gap-2.5"
-              style={{ color: "var(--color-text-primary)" }}
-            >
-              <Briefcase size={22} style={{ color: "var(--color-accent)" }} />
-              Previous Experience
-            </h2>
             <div className="space-y-4">
               {experience
                 .filter((item) => !item.current)
@@ -428,21 +458,15 @@ export default function AboutSashikaSameeraPage() {
 
           {/* Education & Certifications */}
           <section className="mb-12">
-            <h2
-              className="text-2xl font-bold mb-4 flex items-center gap-2.5"
-              style={{ color: "var(--color-text-primary)" }}
-            >
-              <GraduationCap size={22} style={{ color: "var(--color-accent)" }} />
-              Education &amp; Certifications
-            </h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-4">
-                <h3
-                  className="text-base font-bold uppercase tracking-wider"
-                  style={{ color: "var(--color-text-tertiary)" }}
+              <div id="education" className="space-y-4">
+                <h2
+                  className="text-2xl font-bold flex items-center gap-2.5"
+                  style={{ color: "var(--color-text-primary)" }}
                 >
-                  Academic Qualifications
-                </h3>
+                  <GraduationCap size={22} style={{ color: "var(--color-accent)" }} />
+                  Education
+                </h2>
                 {education.map((edu) => (
                   <article
                     key={edu.degree}
@@ -452,12 +476,12 @@ export default function AboutSashikaSameeraPage() {
                       borderColor: "var(--color-border)",
                     }}
                   >
-                    <h4
+                    <h3
                       className="font-bold text-base mb-1"
                       style={{ color: "var(--color-text-primary)" }}
                     >
                       {edu.degree}
-                    </h4>
+                    </h3>
                     <p
                       className="text-sm mb-2"
                       style={{ color: "var(--color-accent-light)" }}
@@ -476,13 +500,14 @@ export default function AboutSashikaSameeraPage() {
                 ))}
               </div>
 
-              <div className="space-y-4">
-                <h3
-                  className="text-base font-bold uppercase tracking-wider"
-                  style={{ color: "var(--color-text-tertiary)" }}
+              <div id="certifications" className="space-y-4">
+                <h2
+                  className="text-2xl font-bold flex items-center gap-2.5"
+                  style={{ color: "var(--color-text-primary)" }}
                 >
-                  Professional Certifications
-                </h3>
+                  <Award size={22} style={{ color: "var(--color-accent)" }} />
+                  Certifications
+                </h2>
                 <div className="space-y-3">
                   {certifications.map((cert) => (
                     <div
@@ -490,16 +515,18 @@ export default function AboutSashikaSameeraPage() {
                       className="p-4 rounded-2xl border flex items-start justify-between gap-3"
                       style={{
                         background: "var(--color-bg-card)",
-                        borderColor: "var(--color-border)",
+                        borderColor: cert.title.includes("CCNA")
+                          ? "var(--color-accent-border)"
+                          : "var(--color-border)",
                       }}
                     >
                       <div>
-                        <h4
+                        <h3
                           className="font-bold text-sm sm:text-base"
                           style={{ color: "var(--color-text-primary)" }}
                         >
                           {cert.title}
-                        </h4>
+                        </h3>
                         <p
                           className="text-xs mt-0.5"
                           style={{ color: "var(--color-text-tertiary)" }}
@@ -519,7 +546,7 @@ export default function AboutSashikaSameeraPage() {
           </section>
 
           {/* Technical Expertise */}
-          <section className="mb-12">
+          <section id="skills" className="mb-12">
             <h2
               className="text-2xl font-bold mb-4 flex items-center gap-2.5"
               style={{ color: "var(--color-text-primary)" }}
@@ -561,12 +588,12 @@ export default function AboutSashikaSameeraPage() {
           </section>
 
           {/* Projects */}
-          <section className="mb-12">
+          <section id="projects" className="mb-12">
             <h2
               className="text-2xl font-bold mb-4"
               style={{ color: "var(--color-text-primary)" }}
             >
-              Featured Projects &amp; Case Studies
+              IT Infrastructure &amp; Software Projects
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               {projects.map((project) => (
@@ -608,8 +635,9 @@ export default function AboutSashikaSameeraPage() {
             </div>
           </section>
 
-          {/* Direct Contact Summary */}
+          {/* Direct Contact */}
           <section
+            id="contact"
             className="p-6 sm:p-8 rounded-2xl border"
             style={{
               background: "var(--color-bg-secondary)",
@@ -640,23 +668,16 @@ export default function AboutSashikaSameeraPage() {
                 <Phone size={16} style={{ color: "var(--color-accent)" }} />
                 {profile.phone}
               </a>
+              <span className="flex items-center gap-2">
+                <MapPin size={16} style={{ color: "var(--color-accent)" }} />
+                {profile.location}
+              </span>
               <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`${SITE_URL}/`}
                 className="flex items-center gap-2 hover:text-blue-400 transition-colors"
               >
-                <LinkedinIcon size={16} />
-                {profile.linkedinDisplay}
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-blue-400 transition-colors"
-              >
-                <GithubIcon size={16} />
-                {profile.githubDisplay}
+                <ExternalLink size={16} style={{ color: "var(--color-accent)" }} />
+                sashika-sameera.vercel.app
               </a>
             </div>
           </section>

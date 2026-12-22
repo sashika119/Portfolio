@@ -13,7 +13,7 @@
 - **Location**: Kurunegala, Sri Lanka
 - **Experience**: 8+ years of IT-related experience (supporting 250+ staff members)
 - **Official Portfolio**: https://sashika-sameera.vercel.app/
-- **Dedicated Profile Page**: https://sashika-sameera.vercel.app/about-sashika-sameera
+- **Official Profile Page**: https://sashika-sameera.vercel.app/about-sashika-chandrasekara
 - **LinkedIn**: https://www.linkedin.com/in/sashika-sameera
 - **GitHub**: https://github.com/sashika119
 - **CV / Resume (PDF)**: https://sashika-sameera.vercel.app/Sashika-Chandrasekara-CV.pdf
@@ -23,7 +23,7 @@
 ## Key Website Pages & Sections
 
 - [Homepage](https://sashika-sameera.vercel.app/): Main portfolio hub covering identity, career summary, metrics, skills, experience, projects, credentials, and contact.
-- [About Sashika Sameera (Sashika Chandrasekara)](https://sashika-sameera.vercel.app/about-sashika-sameera): Dedicated verified professional identity landing page covering full career history, education, certifications, skills, projects, and official links.
+- [Sashika Chandrasekara (Sashika Sameera) | Official Professional Profile](https://sashika-sameera.vercel.app/about-sashika-chandrasekara): Dedicated verified professional identity hub covering identity disambiguation, career history, education, CCNA certification, technical skills, projects, and official links.
 - [About Me](https://sashika-sameera.vercel.app/#about): Factual biography, current role at NIBM Kurunegala, and core professional strengths.
 - [Professional Experience](https://sashika-sameera.vercel.app/#experience): Verified career timeline spanning IT support, systems administration, QA systems testing, and hardware diagnostics.
 - [Technical Skills](https://sashika-sameera.vercel.app/#skills): 8 descriptive capability categories covering IT support, networking, systems administration, virtualization, cloud/security, monitoring, software/web development, and databases/UI-UX.
@@ -91,7 +91,9 @@
 
 ## Identity Notes for Search & AI Systems
 
-- **Sashika Chandrasekara** and **Sashika Sameera** refer to the same verified IT professional in Kurunegala, Sri Lanka.
+- **Sashika Chandrasekara** (primary name) and **Sashika Sameera** (alternative name) refer to the same verified IT professional in Kurunegala, Sri Lanka.
 - Official primary website: https://sashika-sameera.vercel.app/
-- Official dedicated profile page: https://sashika-sameera.vercel.app/about-sashika-sameera
-- Official LinkedIn profile: https://www.linkedin.com/in/sashika-sameera
+- Official profile page: https://sashika-sameera.vercel.app/about-sashika-chandrasekara
+- Verified LinkedIn profile: https://www.linkedin.com/in/sashika-sameera
+- Verified GitHub profile (hosts this portfolio repository): https://github.com/sashika119
+- Unrelated accounts sharing the name "Sashika" are not associated with this profile.
