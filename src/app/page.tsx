@@ -16,10 +16,10 @@ import { buildHomeJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Sashika Chandrasekara (Sashika Sameera) | IT Infrastructure, Systems & Software Engineering",
+      "Sashika Chandrasekara (Sashika Sameera) | IT Professional Portfolio",
   },
   description:
-    "Official portfolio of Sashika Chandrasekara (Sashika Sameera) — IT Support, Systems, Network Infrastructure & Software Engineering in Kurunegala, Sri Lanka. 8+ yrs, CCNA, BSc (Hons) 2:1.",
+    "Explore the professional portfolio of Sashika Chandrasekara, also known as Sashika Sameera. Discover 8+ years of IT experience, Systems Administration, Network Infrastructure, CCNA certification, education, technical expertise and professional projects.",
   alternates: {
     canonical: `${profile.liveUrl}/`,
   },
@@ -29,17 +29,17 @@ export const metadata: Metadata = {
     firstName: profile.firstName,
     lastName: profile.lastName,
     title:
-      "Sashika Chandrasekara (Sashika Sameera) | IT Infrastructure, Systems & Software Engineering",
+      "Sashika Chandrasekara (Sashika Sameera) | IT Professional Portfolio",
     description:
-      "IT Support, Systems Administration, Network Infrastructure & Software Engineering Professional in Kurunegala, Sri Lanka. 8+ years experience | NIBM | CCNA | BSc (Hons) 2:1.",
+      "Explore the professional portfolio of Sashika Chandrasekara, also known as Sashika Sameera. 8+ years of IT experience, Systems Administration, Network Infrastructure, CCNA, education & projects.",
     siteName: "Sashika Chandrasekara Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "Sashika Chandrasekara (Sashika Sameera) | IT Infrastructure & Systems",
+      "Sashika Chandrasekara (Sashika Sameera) | IT Professional Portfolio",
     description:
-      "Official portfolio — 8+ years in enterprise IT support, systems administration, network infrastructure, CCNA certification & software engineering.",
+      "Explore 8+ years of IT experience, Systems Administration, Network Infrastructure, CCNA certification, education, technical expertise and projects.",
   },
 };
 

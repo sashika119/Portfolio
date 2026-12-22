@@ -176,6 +176,53 @@ export function buildHomeJsonLd() {
   };
 }
 
+export function buildAboutProfileJsonLd() {
+  const pageUrl = `${SITE_URL}/about-sashika-sameera`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildPersonSchema(),
+      buildWebSiteSchema(),
+      {
+        "@type": "ProfilePage",
+        "@id": `${pageUrl}#profilepage`,
+        url: pageUrl,
+        name: `About ${profile.name} (${profile.alternateName}) | Official Professional Profile`,
+        description: profile.summary,
+        inLanguage: "en",
+        isPartOf: {
+          "@id": WEBSITE_ID,
+        },
+        about: {
+          "@id": PERSON_ID,
+        },
+        mainEntity: {
+          "@id": PERSON_ID,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: `About ${profile.alternateName}`,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 export function buildProjectJsonLd(project: Project) {
   const projectUrl = `${SITE_URL}/projects/${project.id}`;
   const isInfrastructure = project.id === "campus-network";

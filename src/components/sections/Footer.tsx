@@ -101,6 +101,13 @@ export default function Footer() {
               </a>
             ))}
             <Link
+              href="/about-sashika-sameera"
+              className="text-sm transition-colors hover:text-blue-400"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Profile
+            </Link>
+            <Link
               href="/llms.txt"
               className="text-sm transition-colors hover:text-blue-400"
               style={{ color: "var(--color-text-muted)" }}

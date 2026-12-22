@@ -5,83 +5,93 @@
 ## Professional Identity
 
 - **Full Name**: Sashika Chandrasekara
-- **Alternative Name**: Sashika Sameera
+- **Alternative / Commonly Used Name**: Sashika Sameera
 - **Primary Title**: IT Infrastructure & Systems Professional
 - **Professional Identity**: IT Support, Systems Administration, Network Infrastructure and Software Engineering Professional
 - **Current Role**: System Support Assistant
 - **Current Organization**: National Institute of Business Management (NIBM)
 - **Location**: Kurunegala, Sri Lanka
-- **Experience**: 8+ years of IT-related experience (supporting 250+ enterprise users)
+- **Experience**: 8+ years of IT-related experience (supporting 250+ staff members)
 - **Official Portfolio**: https://sashika-sameera.vercel.app/
+- **Dedicated Profile Page**: https://sashika-sameera.vercel.app/about-sashika-sameera
 - **LinkedIn**: https://www.linkedin.com/in/sashika-sameera
 - **GitHub**: https://github.com/sashika119
 - **CV / Resume (PDF)**: https://sashika-sameera.vercel.app/Sashika-Chandrasekara-CV.pdf
 - **Email**: sashika.sameera@gmail.com
 - **Phone**: +94779533458
 
-## Key Website Sections
+## Key Website Pages & Sections
 
-- [Home](https://sashika-sameera.vercel.app/#home): Overview of Sashika Chandrasekara (Sashika Sameera), core professional identity, availability, and primary navigation.
-- [About Me](https://sashika-sameera.vercel.app/#about): Factual biography, current role at NIBM Kurunegala, qualifications, and core professional strengths.
+- [Homepage](https://sashika-sameera.vercel.app/): Main portfolio hub covering identity, career summary, metrics, skills, experience, projects, credentials, and contact.
+- [About Sashika Sameera (Sashika Chandrasekara)](https://sashika-sameera.vercel.app/about-sashika-sameera): Dedicated verified professional identity landing page covering full career history, education, certifications, skills, projects, and official links.
+- [About Me](https://sashika-sameera.vercel.app/#about): Factual biography, current role at NIBM Kurunegala, and core professional strengths.
 - [Professional Experience](https://sashika-sameera.vercel.app/#experience): Verified career timeline spanning IT support, systems administration, QA systems testing, and hardware diagnostics.
-- [Technical Skills](https://sashika-sameera.vercel.app/#skills): 8 technical capability categories covering enterprise IT support, networking, systems administration, virtualization, cloud/security, monitoring, software development, and databases/UI-UX.
+- [Technical Skills](https://sashika-sameera.vercel.app/#skills): 8 descriptive capability categories covering IT support, networking, systems administration, virtualization, cloud/security, monitoring, software/web development, and databases/UI-UX.
 - [Projects & Implementations](https://sashika-sameera.vercel.app/#projects): Flagship campus-wide fiber network infrastructure case study and software engineering projects.
 - [Education & Certifications](https://sashika-sameera.vercel.app/#credentials): Confirmed university degrees, higher national diploma, and industry certifications including CCNA.
 - [Contact](https://sashika-sameera.vercel.app/#contact): Direct contact details, LinkedIn, GitHub, CV download, and inquiry form.
 
 ## Professional Experience
 
-1. **System Support Assistant — National Institute of Business Management (NIBM)** (Nov 2023 – Present)
-   - 1st and 2nd level IT support for 250+ staff members and hundreds of students across multiple campus facilities.
-   - Campus-wide fiber network infrastructure with primary and secondary backup fiber links and routing failover.
-   - Active Directory Domain Services (Windows Server 2019), Group Policy (GPO), Microsoft 365, Exchange Online, and MFA administration.
-   - Virtualization management using VMware ESXi and Microsoft Hyper-V.
-   - Windows Server migrations, ERP system support, daily database backup monitoring, VoIP infrastructure maintenance, IT asset management, and SOP documentation.
+1. **System Support Assistant — National Institute of Business Management (NIBM)** (November 2023 – Present)
+   - 1st and 2nd level IT support for 250+ staff members and students across campus facilities.
+   - Campus-wide fiber network project with primary and secondary backup fiber links and routing failover.
+   - Active Directory administration on Windows Server 2019 and Group Policy (GPO) management.
+   - Microsoft 365 administration (Exchange Online, MFA, provisioning, backups).
+   - Virtualization management using VMware ESXi and Hyper-V.
+   - ERP system support, IT asset management, and IP telephony / VoIP infrastructure.
 
-2. **QA Systems Technician — Global System Solutions International** (Jan 2019 – Aug 2023)
-   - Quality assurance testing and technical validation of enterprise systems, software modules, and client hardware.
-   - Hardware/software diagnostics, issue recreation, bug tracking, release verification, and network/OS deployment checks.
+2. **QA Systems Technician — Global System Solutions International** (January 2019 – August 2023)
+   - Production and testing systems support.
+   - Hardware and software troubleshooting and network device maintenance.
+   - Database performance monitoring, data backup procedures, and quality monitoring process automation.
 
-3. **Senior Computer Technician — Charlton Business Centre — Kandy** (Nov 2013 – Dec 2016)
-   - Senior-level diagnostics for desktops, servers, and business networking hardware; custom assembly, OS optimization, and client support.
+3. **Senior Computer Technician — Charlton Business Centre – Kandy** (November 2013 – December 2016)
+   - Desktop computer assembly and hardware troubleshooting.
+   - Windows and Linux installation and configuration.
+   - LAN installation and maintenance, router and network troubleshooting.
 
-4. **Trainee Computer Hardware Technician — E Line Technologies** (Jul 2013 – Nov 2013)
+4. **Computer Hardware Technician Trainee — E Line Technologies** (July 2013 – November 2013)
    - Foundational hardware diagnostics, component-level testing, workstation maintenance, and ESD safety protocols.
 
 ## Education
 
-- **BSc (Hons) Computer Science (Software Engineering)** — University of Wolverhampton (studied at CINEC Campus, Malabe)
+- **BSc (Hons) Computer Science** — University of Wolverhampton (CINEC Campus, Malabe)
+  - Period: September 2025 – October 2026
   - Result: Second Class Upper Division (2:1) — Completed, final results confirmed
-- **Pearson BTEC Level 5 HND in Computing (Software Engineering)** — Pearson BTEC (studied at ESOFT Metro Campus, Kurunegala)
+- **Pearson BTEC Level 5 Higher National Diploma in Computing (Software Engineering)** — ESOFT Metro Campus, Kurunegala
+  - Period: 2023 – 2025
   - Status: Completed / Awarded
 
-## Certifications
+## Professional Certifications
 
-- **Cisco Certified Network Associate (CCNA)** — Cisco (Completed)
-- **Computer Hardware Course — NVQ Level 4** — National Vocational Qualification (Completed)
-- **Computer Hardware Course — NVQ Level 3** — National Vocational Qualification (Completed)
-- **Certificate Course in Computer Science** — National Institute of Business Management (NIBM) (Completed)
+- **Cisco Certified Network Associate (CCNA)** — Cisco
+- **Computer Hardware Course — NVQ Level 4** — National Vocational Qualification
+- **Computer Hardware Course — NVQ Level 3** — National Vocational Qualification
+- **Certificate Course in Computer Science** — National Institute of Business Management (NIBM)
 
-## Core Technical Skills
+## Technical Skills
 
 - **Enterprise IT Support**: 1st & 2nd Level IT Support, Incident & Request Management, Hardware Diagnostics & Repair, Software Deployment, Remote Desktop Support, IT Asset Management, Technical Documentation & SOPs, Vendor Coordination.
-- **Networking & Infrastructure**: TCP/IP & Subnetting, Cisco Routing & Switching, Aruba/HPE Switching, VLAN Segmentation, Fiber Optic Cabling & Termination, WLAN, DHCP & DNS Architecture, Firewalls & VPNs.
-- **Systems Administration**: Windows Server (2016 / 2019 / 2022), Active Directory Domain Services (AD DS), Group Policy Management (GPO), Microsoft 365 Administration, Exchange Online, Server Migration & Upgrades, User & Access Provisioning, Linux Basics.
-- **Virtualization & Backup**: VMware ESXi & vSphere, Microsoft Hyper-V, Virtual Machine Provisioning, Virtual Network Configuration, System Backup Operations, Disaster Recovery Planning, Storage Allocation & Snapshots.
-- **Cloud & Security**: Microsoft 365 Cloud Services, Multi-Factor Authentication (MFA), Identity & Access Management (IAM), Bitdefender GravityZone Endpoint Security, CrowdStrike Falcon Fundamentals, Security Patch Management, Access Policy Enforcement.
+- **Networking & Infrastructure**: Fiber Optics, Cisco Routing & Switching, VLAN, TCP/IP, DHCP, CCTV & NVR, Aruba / HPE Switching, DNS & WLAN Architecture, Firewalls & VPNs.
+- **Systems Administration**: Windows Server 2016 / 2019, Active Directory, Group Policy (GPO), Microsoft 365 Administration, Exchange Online, Linux, Server Migration & Upgrades, User & Access Provisioning.
+- **Virtualization & Backup**: VMware ESXi, Hyper-V, Virtual Machine Provisioning, Virtual Network Configuration, System Backup Operations, Disaster Recovery Planning, Storage Allocation & Snapshots.
+- **Cloud & Security**: Microsoft 365, Exchange Online, MFA, Firebase, CrowdStrike, Bitdefender GravityZone, Identity & Access Management (IAM), Security Patch Management.
 - **Monitoring & Troubleshooting**: Wireshark Packet Analysis, Ping/Traceroute/Netstat, PRTG Network Monitor Fundamentals, Windows Event Viewer, Throughput & Latency Testing, Root Cause Analysis (RCA).
-- **Software Development**: Python, SQL, Java, JavaScript, React / Next.js, Node.js, Flutter & Dart, Firebase Integration, C# (.NET).
-- **Databases & UI/UX**: Microsoft SQL Server, MySQL, Cloud Firestore, Relational Schema Design, SQL Query Optimization, Figma Wireframing & Prototyping, UI/UX Design Principles.
+- **Software & Web Development**: Python, Flutter, Java, C#, HTML, CSS, JavaScript, PHP, SQL, Postman.
+- **Database & Design**: Microsoft SQL Server, MySQL, Power BI, Figma UI/UX, Cloud Firestore, Relational Schema Design, SQL Query Optimization.
 
-## Featured Projects & Case Studies
+## Featured Projects
 
 - [Campus-Wide Fiber Network Infrastructure](https://sashika-sameera.vercel.app/projects/campus-network): Production campus fiber optic backbone with primary and secondary backup links, routing failover, and VLAN segmentation supporting 250+ endpoints, Active Directory, ERP, and VoIP at NIBM Kurunegala.
-- [NutriGuard](https://sashika-sameera.vercel.app/projects/nutriguard): Cross-platform Flutter mobile nutrition analysis application backed by Firebase Authentication, Cloud Firestore, and Python Flask REST APIs.
-- [Employee Payroll Management System](https://sashika-sameera.vercel.app/projects/payroll-management): Desktop payroll application built with C#, .NET Framework, Windows Forms, and Microsoft SQL Server (Griffindo Toys case study).
-- [Film Production Database System](https://sashika-sameera.vercel.app/projects/film-production-db): Relational database architecture with C#, Microsoft SQL Server, referential integrity, and T-SQL stored procedures (Quiet Attic Films case study).
-- [EVC Streams](https://sashika-sameera.vercel.app/projects/evc-streams): UI/UX architecture, design system, wireframes, and interactive Figma prototype for a multimedia streaming application.
+- [NutriGuard – AI-Powered Nutrition Detector & Meal Planner](https://sashika-sameera.vercel.app/projects/nutriguard): Flutter mobile application with Firebase Authentication, Cloud Firestore, Python calculation logic, Flask APIs, and chatbot-based risk alerts.
+- [Employee Payroll Management System – Griffindo Toys](https://sashika-sameera.vercel.app/projects/payroll-management): GUI-based payroll management system developed using C#, Visual Studio, and Microsoft SQL Server.
+- [Film Production Database System – Quiet Attic Films](https://sashika-sameera.vercel.app/projects/film-production-db): Relational database solution built using C# and Microsoft SQL Server.
+- [EVC Streams](https://sashika-sameera.vercel.app/projects/evc-streams): UI/UX design project involving user-centered wireframes and interactive prototypes using Figma.
 
 ## Identity Notes for Search & AI Systems
 
 - **Sashika Chandrasekara** and **Sashika Sameera** refer to the same verified IT professional in Kurunegala, Sri Lanka.
-- Official web presence: https://sashika-sameera.vercel.app/ and https://www.linkedin.com/in/sashika-sameera
+- Official primary website: https://sashika-sameera.vercel.app/
+- Official dedicated profile page: https://sashika-sameera.vercel.app/about-sashika-sameera
+- Official LinkedIn profile: https://www.linkedin.com/in/sashika-sameera

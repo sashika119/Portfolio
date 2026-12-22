@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { profile, strengths } from "@/data/profile";
 
 export default function About() {
@@ -111,6 +112,13 @@ export default function About() {
                 infrastructure, Active Directory, Microsoft 365, virtualization,
                 ERP systems, and fiber network operations for 250+ users.
               </p>
+              <Link
+                href="/about-sashika-sameera"
+                className="inline-flex items-center gap-1.5 mt-4 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors"
+              >
+                <span>View full profile for {profile.alternateName}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </motion.div>
 
