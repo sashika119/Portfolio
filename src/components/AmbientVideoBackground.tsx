@@ -30,7 +30,7 @@ export default function AmbientVideoBackground() {
         if (!cancelled) setVideoFailed(false);
       } catch {
         // Some mobile browsers delay autoplay until the page is visible or
-        // the browser allows media playback. The poster/grid remain in place.
+        // a user interacts. The fallback grid remains visible.
       }
     };
 
@@ -49,7 +49,9 @@ export default function AmbientVideoBackground() {
     void syncPlayback();
     motionQuery.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("pointerdown", handleUserInteraction, { passive: true });
+    window.addEventListener("pointerdown", handleUserInteraction, {
+      passive: true,
+    });
 
     return () => {
       cancelled = true;
