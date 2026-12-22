@@ -70,9 +70,7 @@ export default function AmbientVideoBackground() {
             muted
             loop
             playsInline
-            webkit-playsinline="true"
             preload="metadata"
-            poster="/profile.jpg"
             onError={() => setVideoFailed(true)}
             className="floating-video-media absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-[65%_center] lg:object-center"
           >
