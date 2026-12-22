@@ -19,8 +19,6 @@ export default function AmbientVideoBackground() {
         return;
       }
 
-      // Keep the background silent and inline, which is required for reliable
-      // autoplay on most mobile browsers.
       video.muted = true;
       video.defaultMuted = true;
       video.playsInline = true;
@@ -29,8 +27,7 @@ export default function AmbientVideoBackground() {
         await video.play();
         if (!cancelled) setVideoFailed(false);
       } catch {
-        // Some mobile browsers delay autoplay until the page is visible or
-        // a user interacts. The fallback grid remains visible.
+        // Autoplay can be delayed by mobile browser power-saving policies.
       }
     };
 
@@ -72,18 +69,32 @@ export default function AmbientVideoBackground() {
         <div className="absolute inset-0 hero-bg-grid" />
 
         {!videoFailed && (
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            onError={() => setVideoFailed(true)}
-            className="floating-video-media absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-[65%_center] lg:object-center"
-          >
-            <source src="/videos/it-support-hero.mp4" type="video/mp4" />
-          </video>
+          <>
+            {/* Mobile-only blurred layer fills the portrait screen behind the full video. */}
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="floating-video-backdrop absolute inset-0 w-full h-full"
+            >
+              <source src="/videos/it-support-hero.mp4" type="video/mp4" />
+            </video>
+
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              onError={() => setVideoFailed(true)}
+              className="floating-video-media absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-[65%_center] lg:object-center"
+            >
+              <source src="/videos/it-support-hero.mp4" type="video/mp4" />
+            </video>
+          </>
         )}
 
         <div className="floating-video-scrim absolute inset-0" />
