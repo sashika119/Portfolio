@@ -543,3 +543,27 @@ textarea::placeholder {
   background: color-mix(in srgb, var(--color-bg-card) 88%, transparent);
   box-shadow: 0 8px 26px -6px rgba(0, 0, 0, 0.32);
 }
+
+
+/* On phones, show the complete landscape video frame. A blurred copy fills
+   the portrait canvas so the background still feels continuous and premium. */
+.floating-video-backdrop {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .floating-video-backdrop {
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    filter: blur(18px);
+    transform: scale(1.12);
+    opacity: 0.2;
+  }
+
+  .floating-video-media {
+    object-fit: contain !important;
+    object-position: center !important;
+    opacity: 0.34;
+  }
+}
