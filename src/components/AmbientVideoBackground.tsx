@@ -1,10 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const MOBILE_QUERY = "(max-width: 767px)";
+
+function subscribeMobile(callback: () => void) {
+  const mq = window.matchMedia(MOBILE_QUERY);
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 export default function AmbientVideoBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  const isMobile = useSyncExternalStore(
+    subscribeMobile,
+    getMobileSnapshot,
+    getServerSnapshot
+  );
+
+  const videoSrc = isMobile
+    ? "/videos/it-support-hero-mobile.mp4"
+    : "/videos/it-support-hero.mp4";
 
   useEffect(() => {
     const video = videoRef.current;
@@ -26,7 +51,7 @@ export default function AmbientVideoBackground() {
     return () => {
       motionQuery.removeEventListener("change", syncPlayback);
     };
-  }, []);
+  }, [videoSrc]);
 
   return (
     <div
@@ -43,17 +68,19 @@ export default function AmbientVideoBackground() {
 
         {!videoFailed && (
           <video
+            key={videoSrc}
             ref={videoRef}
+            src={videoSrc}
             autoPlay
             muted
             loop
             playsInline
             preload="metadata"
             onError={() => setVideoFailed(true)}
-            className="floating-video-media absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-[65%_center] lg:object-center"
-          >
-            <source src="/videos/it-support-hero.mp4" type="video/mp4" />
-          </video>
+            className={`floating-video-media absolute inset-0 w-full h-full object-cover ${
+              isMobile ? "object-center" : "object-[65%_center] lg:object-center"
+            }`}
+          />
         )}
 
         {/* Directional readability scrim + soft edge vignette */}
