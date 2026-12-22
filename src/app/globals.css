@@ -545,25 +545,17 @@ textarea::placeholder {
 }
 
 
-/* On phones, show the complete landscape video frame. A blurred copy fills
-   the portrait canvas so the background still feels continuous and premium. */
-.floating-video-backdrop {
-  display: none;
-}
-
+/* Mobile: preserve the complete landscape video frame without cropping. */
 @media (max-width: 767px) {
-  .floating-video-backdrop {
-    display: block;
-    object-fit: cover;
-    object-position: center;
-    filter: blur(18px);
-    transform: scale(1.12);
-    opacity: 0.2;
+  .floating-video-frame {
+    background:
+      radial-gradient(ellipse at center, rgba(20, 35, 58, 0.9) 0%, rgba(5, 10, 20, 0.98) 72%),
+      var(--color-bg-primary);
   }
 
   .floating-video-media {
     object-fit: contain !important;
-    object-position: center !important;
+    object-position: center center !important;
     opacity: 0.34;
   }
 }
